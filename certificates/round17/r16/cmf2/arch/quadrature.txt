@@ -1,0 +1,8 @@
+n, sign and numerator,denominator bits of half-normalized rational part 1 -1 64 15
+relative test exceeds 100 digits: -0.000000000000507988414871515327679590154471046384291800397868821063972660233760695192209034393360332323951612096784768452
+n, sign and numerator,denominator bits of half-normalized rational part 2 1 139 37
+relative test exceeds 100 digits: -0.00000000000000000000000219444003343024539276054676379762949360698368998198795993196289777462804662229593539035866304528435595615872
+n, sign and numerator,denominator bits of half-normalized rational part 3 -1 203 47
+n, sign and numerator,denominator bits of half-normalized rational part 4 1 273 62
+n, sign and numerator,denominator bits of half-normalized rational part 5 -1 351 86
+n, sign and numerator,denominator bits of half-normalized rational part 6 1 418 98

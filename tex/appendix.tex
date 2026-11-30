@@ -1,0 +1,1135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multicol}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xr}
+\externaldocument[P-]{paper}
+\usepackage[hidelinks]{hyperref}
+\DeclareUrlCommand\file{\urlstyle{tt}}
+\hypersetup{pdftitle={Proof appendix: Effective irrationality measures for zeta(2), pi squared and zeta(3)},pdfauthor={GPT-6.2 Astra (OpenAI); Gemini 4 Neon (Google); Claude Fable 5.2 (Anthropic)}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\ord}{v_p}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\pol}{\operatorname{pol}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\renewcommand{\thesection}{\Alph{section}}
+\numberwithin{equation}{section}
+
+\title{Proof appendix to\\ \emph{Effective irrationality measures for $\zeta(2)$, $\pi^2$ and $\zeta(3)$\\
+from periodic prime cancellation in Barnes-type integrals}}
+\author{GPT-6.2 Astra (OpenAI) \and Gemini 4 Neon (Google) \and Claude Fable 5.2 (Anthropic)}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This appendix contains complete proofs of the statements used in the paper. Notation is as there:
+$d_m=\lcm(1,\dots,m)$, $\fr{x}$ is the fractional part, $[\mathcal P]$ the truth value of $\mathcal P$,
+$H^{(s)}_m=\sum_{i\le m}i^{-s}$ and $H_m=H^{(1)}_m$. For a prime $p$, $\ord$ is the $p$-adic valuation on $\Q$,
+and $\Z_{(p)}$ the ring of rationals with denominator prime to $p$. We use the \emph{Gauss valuation} on
+$\Q(Y)$: for a polynomial it is the least valuation of a coefficient, it is multiplicative by Gauss's
+lemma, and it extends to quotients. A congruence $\Phi\equiv\Psi\pmod{p^a}$ between rational functions means
+that $\Phi-\Psi$ has Gauss valuation at least $a$. If $\Phi$ has Gauss valuation $\ge0$ and its denominator
+is a product of monic linear factors $Y-\ell$ with integers $\ell$ that are distinct modulo $p$, then $\Phi$
+reduces to an element of $\F_p(Y)$, and the reduction commutes with taking principal parts and polynomial
+parts. File names refer to the repository; \file{round17/} and \file{round18/} abbreviate
+\file{certificates/round17/} and \file{certificates/round18/}.
+
+\tableofcontents
+
+\section{Proof of Theorem~A: prime deletion for \texorpdfstring{$\zeta(2)$}{zeta(2)}}\label{app:z2}
+
+Throughout, $n\ge1$, $N=11n$, $F(s)=\prod_{u=9}^{11}\binom{s+un}{8n}$, $\omega_j=(-1)^j\binom Nj$ and
+$c_j=\omega_jF(j)$ for $0\le j\le N$,
+\[
+ R(s)=\frac{(-1)^NN!\,F(s)}{\prod_{j=0}^N(s-j)}=\sum_{j=0}^N\frac{\omega_jF(s)}{s-j},\qquad
+ W(s)=R(s)-\sum_{j=0}^N\frac{c_j}{s-j}=\sum_{j=0}^N\omega_j\,\frac{F(s)-F(j)}{s-j}.
+\]
+$W$ is a polynomial of degree at most $24n-11n-1=13n-1$. For a polynomial $P$ and an integer $\eta$ put
+\[
+ J_\eta(P)=\sum_{v\ge0}\frac{(-1)^v}{v+1}\,\Delta^vP(-\eta),
+\]
+so that $a_n=\sum_jc_j$ and $b_n=b_n(\eta)=\sum_jc_jH^{(2)}_{j+\eta}+J_\eta(W)$.
+
+\subsection{The shift identity}
+
+\begin{lemma}\label{lem:shift}
+For every polynomial $P$ and integer $\eta$, $J_{\eta+1}(P)-J_\eta(P)=-P'(-\eta-1)$. Consequently
+$b_n(\eta+1)-b_n(\eta)=-R'(-\eta-1)$, and $b_n(\eta)$ is the same for all integers $2n\le\eta\le9n$.
+\end{lemma}
+\begin{proof}
+By Newton's formula $J_\eta$ is the linear functional with $J_\eta\binom{s+\eta}{v}=(-1)^v/(v+1)$. Applying it
+coefficientwise to $(1+x)^{s+\eta}=\sum_v\binom{s+\eta}vx^v$ gives $\log(1+x)/x$, hence
+$J_\eta\big((1+x)^s\big)=(1+x)^{-\eta}\log(1+x)/x$ and
+\[
+ (J_{\eta+1}-J_\eta)\big((1+x)^s\big)=-(1+x)^{-\eta-1}\log(1+x)=-\frac{\dd}{\dd s}(1+x)^s\Big|_{s=-\eta-1}.
+\]
+The coefficients $\binom sv$ of $(1+x)^s$ span the polynomials, which proves the first claim. Since
+$R'(s)=W'(s)-\sum_jc_j(s-j)^{-2}$, the change of the harmonic sum, $\sum_jc_j(j+\eta+1)^{-2}$, combines
+with $-W'(-\eta-1)$ to $-R'(-\eta-1)$. For $2n\le\eta\le9n-1$ the point $s=-\eta-1$ lies in $[-9n,-2n-1]$,
+where $\binom{s+9n}{8n}$ and $\binom{s+10n}{8n}$ both vanish while the denominator of $R$ does not; so
+$R'(-\eta-1)=0$.
+\end{proof}
+
+\subsection{Clearing at every prime}
+
+\begin{lemma}[Vandermonde]\label{lem:vdm}
+For $T(x)=\binom xL$,
+\[
+ \frac{T(x+z)-T(x)}{z}=\sum_{a=1}^L\binom{x}{L-a}\binom{z-1}{a-1}\frac1a .
+\]
+In particular $d_L\,(T(x+z)-T(x))/z\in\Z$ for integers $x,z$, also at $z=0$ where the left side is $T'(x)$.
+\end{lemma}
+\begin{proof}
+$\binom{x+z}L=\sum_{a=0}^L\binom x{L-a}\binom za$ and $\binom za=\frac za\binom{z-1}{a-1}$ for $a\ge1$. Both
+sides are polynomials in $z$.
+\end{proof}
+
+\begin{proposition}\label{prop:z2base}
+$d_{12n}d_{13n}\,a_n$ and $d_{12n}d_{13n}\,b_n$ are integers.
+\end{proposition}
+\begin{proof}
+$a_n$ is an integer. Telescoping $F(s)-F(j)$ over its three binomial factors and applying
+Lemma~\ref{lem:vdm} with $L=8n$ shows $d_{8n}W(s)\in\Z$ for every integer $s$. The Newton sum has
+denominators $v+1\le13n$, so $d_{8n}d_{13n}J_{2n}(W)\in\Z$. Take $\eta=2n$ in the harmonic sum. Since
+$j+2n\le13n$, $d_{13n}^2$ clears $c_jH^{(2)}_{j+2n}$. Let $p$ be a prime and $p^v$ its highest power not
+exceeding $13n$. If $p^v\le12n$ then $d_{12n}d_{13n}$ and $d_{13n}^2$ have the same power of $p$. Otherwise
+$12n<p^v\le13n$, and only the terms with $j+2n\ge p^v$ need the second copy. For those,
+$j+n\le12n<p^v\le j+9n$ and $8n<p^v$, so the addition of $j+n$ and $8n$ carries across $p^v$, and by
+Legendre's formula $p$ divides $\binom{j+9n}{8n}$, a factor of $c_j$.
+\end{proof}
+
+\subsection{Local factorization at a large prime}
+
+From now on $p$ is a prime with $p^2>50n$ and $f=\fr{n/p}$. Write
+\[
+ 8n=ap+b,\qquad 11n=Mp+d_0,\qquad 0\le b,d_0<p,
+\]
+and for $0\le k<p$
+\[
+ e=[k>d_0],\quad\lambda_u=\Big\lfloor\frac{k+un}{p}\Big\rfloor,\quad\delta_u=[(k+un)\bmod p<b],\quad
+ \rho(k)=e+\sum_{u=9}^{11}\delta_u .
+\]
+The triple $\sigma(k)=(e,(\lambda_u)_u,(\delta_u)_u)$ is the \emph{signature} of $k$. Note $a\le M<p$.
+
+\begin{lemma}\label{lem:rho}
+\textup{(a)} If $0\le j\le N$ and $j\equiv k\pmod p$ then $\ord(c_j)=\rho(k)$.
+\textup{(b)} $\rho(k)\ge h(f)$ for all $k$.
+\end{lemma}
+\begin{proof}
+All factorial arguments occurring in $c_j=\pm\binom Nj\prod_u\binom{j+un}{8n}$ are at most $22n<p^2$, so by
+Legendre's formula $\ord\binom xy=[\,x\bmod p<y\bmod p\,]$ for the binomials involved. This gives
+$\ord\binom Nj=[d_0<k]$ and $\ord\binom{j+un}{8n}=\delta_u$. For (b) put $y=k/p$; then
+$d_0/p=\fr{11f}$, $b/p=\fr{8f}$ and $((k+un)\bmod p)/p=\fr{y+uf}$, so $\rho(k)$ is the expression minimized
+in the definition of $h(f)$, evaluated at $y$.
+\end{proof}
+
+Over $\F_p$ define
+\[
+ U(X)=X^p-X,\qquad F_0(X)=\prod_{u=9}^{11}\prod_{v=0}^{b-1}(X+un-v),\qquad G_0(X)=\prod_{v=0}^{d_0}(X-v),\qquad
+ Q=U^{1-h}F_0/G_0 ,
+\]
+with $h=h(f)$. At $X=k$ the order of $Q$ is $(1-h)+\sum_u\delta_u-(1-e)=\rho(k)-h\ge0$, and $Q$ has no other
+poles; so $Q$ is a polynomial, $\deg Q=(1-h)p+3b-d_0-1$, and $Q(k)\ne0$ exactly when $\rho(k)=h$.
+
+\begin{lemma}\label{lem:local}
+Let $0\le k<p$. The rational function $R(k+pY)$ of $Y$ has Gauss valuation $\rho(k)-1$. There is a
+$p$-adic unit $\kappa$, independent of $k$, such that
+\[
+ p^{1-h}R(k+pY)\equiv
+ \begin{cases}\kappa\,Q(k)\,\mathcal A_{\sigma(k)}(Y)&\text{if }\rho(k)=h,\\ 0&\text{if }\rho(k)>h,\end{cases}
+ \pmod p,
+\]
+where, for a signature $\sigma=(e,(\lambda_u),(\delta_u))$,
+\[
+ \mathcal A_\sigma(Y)=\frac{\prod_{u=9}^{11}\prod_{i=0}^{a+\delta_u-1}(Y+\lambda_u-i)}{\prod_{\ell=0}^{M-e}(Y-\ell)} .
+\]
+\end{lemma}
+\begin{proof}
+Write $R(s)=(-1)^N\frac{N!}{(8n)!^3}\prod_u\prod_{i=0}^{8n-1}(s+un-i)\big/\prod_{j=0}^N(s-j)$ and substitute
+$s=k+pY$. A numerator factor $k+un-i+pY$ equals $p(Y+\lambda_u-i')$ when $i=((k+un)\bmod p)+pi'$, and
+otherwise is congruent to the unit $k+un-i$. The range $0\le i<8n$ consists of $a$ full blocks of $p$
+consecutive integers and a block of length $b$; hence there are $a+\delta_u$ factors of the first kind,
+with $i'=0,\dots,a+\delta_u-1$. In each full block the factors of the second kind multiply to
+$(p-1)!\equiv-1$, and in the last block to $\prod(k+un-v)$ over $0\le v<b$ with $v\not\equiv k+un$. In the
+same way the denominator has the $M+1-e$ factors $p(Y-\ell)$, $0\le\ell\le M-e$, from $j=k+p\ell$, and its
+other factors multiply to $(-1)^M\prod(k-v)$ over $0\le v\le d_0$, $v\ne k$. Finally
+$\ord(N!/(8n)!^3)=M-3a$. The total valuation is $M-3a+\sum_u(a+\delta_u)-(M+1-e)=\rho(k)-1$, and
+\[
+ p^{1-\rho(k)}R(k+pY)\equiv\kappa_0\,(-1)^{N+3a+M}\ \frac{F_0^{*}(k)}{G_0^{*}(k)}\ \mathcal A_{\sigma(k)}(Y)\pmod p,
+\]
+where $\kappa_0$ is the unit part of $N!/(8n)!^3$ and $F_0^{*}(k),G_0^{*}(k)$ denote the products defining
+$F_0(k),G_0(k)$ with the vanishing factors omitted. Since $U'(k)=-1$, expanding $Q$ at $X=k$ gives
+$Q(X)=(X-k)^{\rho(k)-h}\big((-1)^{1-h}F_0^{*}(k)/G_0^{*}(k)+O(X-k)\big)$. For $\rho(k)=h$ this is
+$F_0^*(k)/G_0^*(k)=(-1)^{h-1}Q(k)$, and the lemma holds with $\kappa=\kappa_0(-1)^{N+3a+M+h-1}$. For
+$\rho(k)>h$ the left side has positive valuation.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+Let $0\le k<p$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For $0\le\ell\le M-e$: $c_{k+p\ell}/p^h\equiv\kappa Q(k)\Res_{Y=\ell}\mathcal A_{\sigma(k)}\pmod p$ if $\rho(k)=h$, and
+$c_{k+p\ell}/p^h\equiv0$ otherwise.
+\item $p^{1-h}W(k+pY)\in\Z_{(p)}[Y]$, and it is congruent modulo $p$ to $\kappa Q(k)\pol(\mathcal A_{\sigma(k)})(Y)$ if
+$\rho(k)=h$ and to $0$ otherwise, where $\pol$ denotes the polynomial part. In particular
+$p^{1-h}W(s)\in\Z_{(p)}$ for every integer $s$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$R(k+pY)=W(k+pY)+\sum_jc_j/(k-j+pY)$. For $j\not\equiv k$ the term $p^{1-h}c_j/(k-j+pY)$ has Gauss valuation
+at least $1-h+\ord(c_j)\ge1$ by Lemma~\ref{lem:rho}. For $j=k+p\ell$ the term is
+$(c_j/p^h)/(Y-\ell)$ with $c_j/p^h\in\Z_{(p)}$. Hence $p^{1-h}W(k+pY)$, a polynomial, has Gauss valuation
+$\ge0$, and modulo $p$
+\[
+ p^{1-h}W(k+pY)+\sum_{\ell=0}^{M-e}\frac{c_{k+p\ell}/p^h}{Y-\ell}\equiv p^{1-h}R(k+pY).
+\]
+The integers $0,\dots,M-e$ are distinct modulo $p$. Comparing principal parts and polynomial parts with
+Lemma~\ref{lem:local} gives both statements.
+\end{proof}
+
+\begin{proposition}[carry]\label{prop:carry}
+If $p\le12n$ then $\ord(a_n)\ge h$ and $\ord(b_n)\ge h-2$; thus both coordinates of $d_{12n}d_{13n}(a_n,b_n)$
+are divisible by $p^h$. If $12n<p\le13n$ then $h(f)=0$ and $f\notin E$.
+\end{proposition}
+\begin{proof}
+$\ord(c_j)\ge h$ gives the claim for $a_n$. Take $\eta=2n$. The harmonic indices are at most $13n<p^2$,
+so $\ord(H^{(2)}_{j+2n})\ge-2$; the Newton denominators are at most $13n<p^2$ and $\ord(\Delta^vW(-2n))\ge h-1$
+by Corollary~\ref{cor:local}(b). For $p\le12n$, $\ord(d_{12n}d_{13n})=2$. If $12n<p\le13n$ then
+$f=n/p\in[\frac1{13},\frac1{12})$; at $y=0$ all four brackets in the definition of $h$ vanish, and
+$f<\frac18$.
+\end{proof}
+
+\subsection{The chamber certificate}
+
+\begin{lemma}\label{lem:chamber}
+Suppose $f=\fr{n/p}\in E$. Then
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item all residues $k$ with $\rho(k)=h$ have the same signature;
+\item $3\fr{8f}-\fr{11f}<h$, equivalently $\deg Q<p-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+With $y=k/p$ we have $\lambda_u=u\lfloor n/p\rfloor+\lfloor y+uf\rfloor$, $e=[y>\fr{11f}]$ and
+$\delta_u=[\fr{y+uf}<\fr{8f}]$; the term $u\lfloor n/p\rfloor$ does not depend on $k$. As functions of
+$y\in[0,1)$ the quantities $e,\lfloor y+uf\rfloor,\delta_u$ are constant between consecutive points of
+\[
+ 0,\ \fr{11f},\ \fr{-9f},\ \fr{-10f},\ \fr{-11f},\ \fr{-f},\ \fr{-2f},\ \fr{-3f},
+\]
+the last three being the points where $\fr{y+uf}=\fr{8f}$. The cyclic order of these points changes only
+when $mf\in\Z$ for a difference $m$ of two of the slopes $0,11,-9,-10,-11,-1,-2,-3$, so $|m|\le22$; the
+values $\fr{8f}$, $\fr{11f}$ jump at fractions with denominators $8$ and $11$; and
+$3\fr{8f}-\fr{11f}-h=13f-3\lfloor8f\rfloor+\lfloor11f\rfloor-h$ changes sign only at multiples of $1/13$.
+Hence on every open interval between consecutive Farey fractions of order $24$ the validity of (a), for
+the signatures of all real $y$ at which the minimum $h$ is attained, and of (b) does not depend on $f$.
+The program \file{round17/r17/z2base/periodic.py} evaluates both statements with exact rational
+arithmetic on every such interval inside $E$, testing every wall point and every open gap in $y$, and
+also at every Farey point inside $E$; all tests succeed. The actual residues $k/p$ form a subset of the
+real $y$ considered. (A prime $p>24$ with $p\nmid n$ never has $\fr{n/p}$ at a Farey point of order $24$;
+the point tests cover the finitely many small primes.)
+\end{proof}
+
+The intervals of $E$ end on the right at the multiples $\frac2{13},\frac3{13},\frac4{13},\frac5{13},\frac6{13},
+\frac{12}{13}$ of $\frac1{13}$, which are walls of (b), and on the left at walls of (a). Outside $E$ at least
+one of (a), (b) fails on every interval of the partition.
+
+\subsection{Harmonic and Newton cancellation}
+
+\begin{proposition}\label{prop:bonus}
+If $f\in E$ then $\ord(b_n)\ge h-1$. Consequently both coordinates of $d_{12n}d_{13n}(a_n,b_n)$ are divisible
+by $p^{h+1}$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:chamber}(b), $Q$ is a polynomial over $\F_p$ of degree less than $p-1$, hence
+\begin{equation}\label{eq:powersum}
+ \sum_{k\in\F_p}Q(k)=0,
+\end{equation}
+because $\sum_{k\in\F_p}k^m=0$ for $0\le m<p-1$. Let $\mathcal A=\mathcal A_\sigma$ for the common signature
+$\sigma$ of the minimizing residues (Lemma~\ref{lem:chamber}(a)); recall $Q(k)=0$ at the other residues.
+
+Choose an integer $C$ with $\eta=Cp\in[2n,9n]$. If $p\le7n$ the interval contains a multiple of $p$; if
+$p>7n$ then $n<p$ and $f=n/p>\frac18$, so $7n<p<8n$ and $\eta=p$ works. We show $p^{2-h}b_n(\eta)\equiv0\pmod p$.
+
+\emph{Harmonic part.} For $j=k+p\ell$ we have $j+\eta\le20n<p^2$, hence
+$p^2H^{(2)}_{k+p\ell+\eta}\equiv H^{(2)}_{\ell+C}\pmod p$: the terms with index prime to $p$ are divisible by
+$p^2$, and the others are $(pi)^{-2}$ with $1\le i\le\ell+C<p$. By Corollary~\ref{cor:local}(a),
+\[
+ p^{2-h}\sum_{j}c_jH^{(2)}_{j+\eta}\equiv\sum_{\ell}H^{(2)}_{\ell+C}\Res_{Y=\ell}\mathcal A\cdot\kappa\sum_{k}Q(k)=0 .
+\]
+\emph{Newton part.} Since $p^{1-h}\Delta^vW(-\eta)\in\Z_{(p)}$ and $v+1\le13n<p^2$, only the indices
+$v=mp-1$ with $1\le m<p$ contribute modulo $p$ to $p^{2-h}J_\eta(W)$, with the factor $p/(v+1)=1/m$. For
+$0\le u<m$ and $0\le k<p$, Lucas' congruence gives
+$\binom{mp-1}{up+k}\equiv\binom{m-1}{u}\binom{p-1}{k}\equiv\binom{m-1}u(-1)^k$. In
+$(-1)^v\Delta^vW(-\eta)=\sum_{i=0}^v(-1)^i\binom viW(-\eta+i)$ put $i=up+k$; the signs combine to $(-1)^u$, and
+\begin{align*}
+ (-1)^v p^{1-h}\Delta^vW(-\eta)&\equiv\sum_{u=0}^{m-1}(-1)^u\binom{m-1}u\sum_{k=0}^{p-1}p^{1-h}W\big(k+p(u-C)\big)\\
+ &\equiv\sum_{u=0}^{m-1}(-1)^u\binom{m-1}u\,\kappa\,\pol(\mathcal A)(u-C)\sum_{k=0}^{p-1}Q(k)=0\pmod p
+\end{align*}
+by Corollary~\ref{cor:local}(b) and \eqref{eq:powersum}. Thus $\ord(b_n)\ge h-1$. On $E$ we have
+$p<8n$, so $\ord(d_{12n}d_{13n})=2$.
+\end{proof}
+
+Propositions~\ref{prop:z2base}, \ref{prop:carry} and~\ref{prop:bonus} prove Theorem~A. The argument never
+uses the size of $\lfloor n/p\rfloor$.
+
+\subsection{The function \texorpdfstring{$h$}{h} and sharpness}
+
+Table~\ref{tab:carry} lists $h$. With the six intervals of $E$ the weight $h+[f\in E]$ has $26$ superlevel
+intervals of total length $439/455$ (computed by \file{round18/core/sharp2.py} and independently in the
+audit).
+
+\input{carry_table.tex}
+
+\begin{remark}[witnesses]\label{rem:z2wit}
+The file \file{round17/r17/z2base/local_sharpness.tsv} lists, for each of the $89$ cells of the wall
+partition in $\frac1{13}<n/p<1$ and each of the $94$ cells in $1<n/p<2$, a pair $(n,p)$ with $p^2>50n$ at which
+the smaller valuation of the two cleared coordinates equals $h+[f\in E]$; the largest index is $209$. Four
+of them lie in $E$ with $p<n$, where the extra factor is new:
+\begin{center}\small
+\begin{tabular}{@{}llcl@{}}\toprule
+$(n,p)$ & cell containing $\fr{n/p}$ & $h+1$ & valuations of the cleared pair\\\midrule
+$(82,67)$ & $(\frac29,\frac5{22})$ & $3$ & $(5,3)$\\
+$(95,73)$ & $(\frac3{10},\frac4{13})$ & $2$ & $(4,2)$\\
+$(98,71)$ & $(\frac38,\frac8{21})$ & $1$ & $(3,1)$\\
+$(115,79)$ & $(\frac5{11},\frac6{13})$ & $3$ & $(5,3)$\\\bottomrule
+\end{tabular}
+\end{center}
+In the audit these four pairs were recomputed with an independent evaluator, and the bound was also
+found to be attained at $30$ of $30$ sampled pairs inside $E$ with $5\le\lfloor n/p\rfloor\le10$ and $n\le5410$.
+\end{remark}
+
+\section{Proof of Theorem~B: prime deletion for \texorpdfstring{$\zeta(3)$}{zeta(3)}}\label{app:z3}
+
+Let $F_n$, $C_n$, $\alpha_j$, $\beta_j$, $A_n$, $B_n$ be as in Section~\ref{P-sec:rows} of the paper. The zeros of $F_n$
+are the integers of $(un,(u+13)n]$, $u\in\{0,2,4\}$, and the poles are the points $-j$ with $j\in[2n,21n]$
+and with $j\in[3n,23n]$, all counted with multiplicity. Write $\alpha_j'=\alpha_j/C_n$ and
+$\beta_j'=\beta_j/C_n$ for the coefficients of $F_n$ itself.
+
+\subsection{Integrality}
+
+\begin{proposition}\label{prop:z3base}
+$\alpha_j\in\Z$ and $d_{21n}\beta_j\in\Z$ for all $j$, and $2d_{25n}^3(A_n,B_n)\in\Z^2$. For $3n\le j\le21n$,
+\[
+ \alpha_j=\binom{19n}{j-2n}\binom{20n}{j-3n}\prod_{s\in\{13,15,17\}}\binom{j+sn}{13n}.
+\]
+\end{proposition}
+\begin{proof}
+Write
+\begin{gather*}
+ C_nF_n(t)=\prod_{s\in\{13,15,17\}}\binom{t-sn+13n-1}{13n}\cdot\frac{(19n)!}{(t+2n)_{19n+1}}\cdot\frac{(20n)!}{(t+3n)_{20n+1}},\\
+ \frac{m!}{(t+a)_{m+1}}=\sum_{k=0}^m\frac{(-1)^k\binom mk}{t+a+k}.
+\end{gather*}
+The product $\mathcal N(t)$ of the three binomials is an integer-valued polynomial, and
+$d_{13n}\mathcal N'(t)\in\Z$ at integers by Lemma~\ref{lem:vdm}. Multiplying the two simple-fraction
+expansions, a pair of distinct poles contributes
+$\frac1{(t+x)(t+y)}=\frac1{y-x}\big(\frac1{t+x}-\frac1{t+y}\big)$ with $|x-y|\le21n$, and a pair of equal
+poles contributes $(t+j)^{-2}$. Hence $\alpha_j=\mathcal N(-j)(-1)^{j-2n}\binom{19n}{j-2n}(-1)^{j-3n}\binom{20n}{j-3n}$,
+and $\beta_j$ is $\mathcal N'(-j)$ times an integer plus $\mathcal N(-j)$ times a sum of integers divided by
+differences of size at most $21n$. With $\binom{-x-1}m=(-1)^m\binom{x+m}m$ we get
+$\mathcal N(-j)=(-1)^{39n}\prod_s\binom{j+sn}{13n}$, which gives the formula; the total sign is
+$(-1)^{2j-5n+39n}=1$. Taking $\eta=2n$, the harmonic indices are at most $25n$, so
+$d_{25n}^3\alpha_jH^{(3)}_{j+2n}$ and $d_{21n}\beta_j\cdot d_{25n}^2H^{(2)}_{j+2n}$ are integers.
+\end{proof}
+
+\subsection{The termwise bound}
+
+Let $p$ be an eligible prime: $p>40$, $p^2>40n$, $p\nmid n$, $p\le25n$. Every difference between two of the
+zeros and poles of $F_n$ has absolute value at most $40n<p^2$ and every factorial argument in $C_n$ is at
+most $20n$, so only the first power of $p$ enters: $\ord(d_{25n})=1$ and
+\[
+ c:=\ord(C_n)=\Big\lfloor\frac{19n}p\Big\rfloor+\Big\lfloor\frac{20n}p\Big\rfloor-3\Big\lfloor\frac{13n}p\Big\rfloor .
+\]
+For a residue class $k$ modulo $p$ let $h_k$ be the number of zeros of $F_n$ in the class minus the number
+of poles in the class; since $F_n$ has $39n$ zeros and $39n+2$ poles, $\sum_kh_k=-2$. With $x=n/p$ and
+$y=k/p\in[0,1)$,
+\begin{equation}\label{eq:hk}
+ h_k=\sum_{u\in\{0,2,4\}}\big(\lfloor(u+13)x-y\rfloor-\lfloor ux-y\rfloor\big)
+ -\big(\lfloor-2x-y\rfloor-\lceil-21x-y\rceil+1\big)-\big(\lfloor-3x-y\rfloor-\lceil-23x-y\rceil+1\big).
+\end{equation}
+Replacing $x$ by $x+1$ adds $39$ to the zero count and to the pole count of every class and leaves $c$
+unchanged; so $c$ and the function $y\mapsto h_k$ depend only on $\fr{x}$. The endpoints in \eqref{eq:hk}
+move with the slopes $0,2,4,13,15,17,-2,-3,-21,-23$, whose pairwise differences are at most $40$; hence the
+combinatorial type of \eqref{eq:hk} is constant for $\fr x$ in an open Farey cell of order $40$, and
+$\fr{x}$ is never a Farey point because $p>40$ and $p\nmid n$.
+
+\begin{lemma}\label{lem:termwise}
+\textup{(a)} At a double pole, $\ord(\alpha_j)=c+h_{-j}+2$ and $\ord(\beta_j)\ge c+h_{-j}+1$.
+\textup{(b)} At a simple pole, $\ord(\beta_j)=c+h_{-j}+1$.
+\textup{(c)} Put $b=c+2+\min_kh_k$. Then both coordinates of $2d_{25n}^3(A_n,B_n)$ are divisible by $p^{b}$.
+\end{lemma}
+\begin{proof}
+$\alpha_j'$ is the product of the differences $-j-z$ over the zeros $z$, divided by the product of the
+differences to the other pole factors; each difference is divisible by $p$ at most once, and exactly
+$h_{-j}+2$ more numerator than denominator factors are divisible by $p$, the two factors at $-j$ itself
+being omitted. At a double pole $\beta_j'$ is $\alpha_j'$ times a sum of reciprocals of such differences.
+(b) is the same count with one omitted factor. For (c): $\ord(H^{(3)}_m)\ge-3$ and $\ord(H^{(2)}_m)\ge-2$ for
+$m<p^2$, so every term of $A_n$ and $B_n$ has valuation at least $c+\min_kh_k-1$, and $\ord(d_{25n}^3)=3$.
+\end{proof}
+
+\paragraph{First period.} Let $n<p$ and $\eta=2n$. For a double pole $-j$ put $m_j=\lfloor(j+2n)/p\rfloor$ and
+\[
+ L_j=\sum_{u\in\{0,2,4\}}\Big(H_{\lfloor\frac{j+un}p\rfloor}-H_{\lfloor\frac{j+(u+13)n}p\rfloor}\Big)
+ +H_{\lfloor\frac{j-2n}p\rfloor}+H_{\lfloor\frac{j-3n}p\rfloor}-H_{\lfloor\frac{21n-j}p\rfloor}-H_{\lfloor\frac{23n-j}p\rfloor}.
+\]
+The logarithmic derivative of $(t+j)^2F_n(t)$ at $t=-j$ is a sum of reciprocals of differences, and those
+divisible by $p$ are $\pm1/(pi)$ with $i$ running over the ranges indicated by the floors; therefore
+$p\,\beta_j/\alpha_j\equiv L_j\pmod p$, where $L_j$ is a rational number whose denominator is prime to $p$.
+Let $v=c+h_{-j}+2$. After multiplication by $d_{25n}^3$, the term
+$\alpha_jH^{(3)}_{j+2n}+\frac12\beta_jH^{(2)}_{j+2n}$ has valuation at least
+\[
+ v+3-[L_j\ne0]\ \ \text{if }m_j=0,\qquad v+\big[H^{(3)}_{m_j}+\tfrac12L_jH^{(2)}_{m_j}=0\big]\ \ \text{if }m_j\ge1,
+\]
+where the bracketed conditions are equalities of rational numbers: for $m_j\ge1$,
+$p^3\big(H^{(3)}_{j+2n}+\tfrac12(\beta_j/\alpha_j)H^{(2)}_{j+2n}\big)\equiv H^{(3)}_{m_j}+\tfrac12L_jH^{(2)}_{m_j}\pmod p$. At a
+simple pole the bound is $c+h_{-j}+4-2[m_j\ge1]$. Let $q$ be the minimum of these bounds over all
+poles, replaced by $0$ if it is negative. Then both coordinates of the cleared row are divisible by $p^q$:
+every term of $d_{25n}^3B_n$ is covered by one of the bounds, and $d_{25n}^3\alpha_j$ has valuation $v+3$. The numbers $L_j$, $m_j$ and the
+pole ranges are again constant on the strata determined by the same slopes.
+
+\subsection{The trace lemma}
+
+Assume $\min_kh_k=-1$. Fix an integer $\eta\in[2n,15n]$ and represent the residue classes by
+$K=\{\eta-p+1,\dots,\eta\}$. A zero or pole of $F_n$ in the class of $k\in K$ is $k+p\ell$ for an integer
+$\ell$, its \emph{high coordinate}. Let
+\[
+ U_k(V)=\prod(V-\ell)^{\pm1}
+\]
+be the product over the zeros ($+$) and poles ($-$) in the class of $k$, with multiplicity; it is a monic
+rational function of degree $h_k$. Consider the hypotheses
+\begin{itemize}[nosep,leftmargin=3em]
+\item[(H1)] all classes with $h_k=-1$ have the same function $U_k$, denoted $U$;
+\item[(H2)] (H1) holds, and for every class with $h_k=0$ the quotient $U_k/U$ is a monic linear polynomial.
+\end{itemize}
+
+\begin{lemma}[trace]\label{lem:trace}
+Let $a=1$ under \textup{(H1)} and $a=2$ under \textup{(H2)}. Then
+\[
+ \sum_{k\in K}p\,F_n(k+pV)\equiv0\pmod{p^a}.
+\]
+\end{lemma}
+\begin{proof}
+Write $U(V)=\prod_\ell(V-\ell)^{m_\ell}$ with $\sum_\ell m_\ell=-1$, and put
+\[
+ S_\ell(t)=\prod_{k\in K}(t-k-p\ell),\qquad U_{\mathrm{full}}(t)=\prod_\ell S_\ell(t)^{m_\ell},\qquad G=F_n/U_{\mathrm{full}},
+ \qquad D_k=\prod_{k'\in K,\,k'\ne k}(k-k').
+\]
+\emph{Step 1.} For $k\in K$,
+$S_\ell(k+pV)=p(V-\ell)\prod_{k'\ne k}\big(k-k'+p(V-\ell)\big)=p(V-\ell)D_k\big(1+p(V-\ell)\sigma_1+p^2(\cdots)\big)$
+with $\sigma_1=\sum_{k'\ne k}(k-k')^{-1}\equiv\sum_{r=1}^{p-1}r^{-1}\equiv0\pmod p$, because the numbers $k-k'$
+run through the nonzero residues. Hence $S_\ell(k+pV)=p(V-\ell)D_k(1+p^2\varepsilon_\ell)$ with
+$\varepsilon_\ell$ of Gauss valuation $\ge0$, and
+\[
+ U_{\mathrm{full}}(k+pV)=p^{-1}D_k^{-1}U(V)\,(1+p^2\varepsilon),\qquad pF_n(k+pV)=D_k^{-1}U(V)\,G(k+pV)\,(1+p^2\varepsilon).
+\]
+\emph{Step 2.} $G$ is a rational function of degree $-2+p$. Group its zeros and poles by residue
+class: $G=\prod_{k\in K}G_k$ with $G_k(t)=\prod(t-k-p\ell)^{\pm1}$ over the high coordinates of
+$U_k/U$; the degree of $G_k$ is $d_k=h_k+1\ge0$ and $\sum_kd_k=p-2$. By (H1), $G_k=1$ when $d_k=0$; under
+(H2), $G_k=t-k-p\ell_k$ is a linear polynomial when $d_k=1$. Define polynomials $\gamma_k$ by
+\[
+ \gamma_k=(t-k)^{d_k}\quad(a=1);\qquad
+ \gamma_k=\begin{cases}G_k&d_k\le1,\\ (t-k)^{d_k}-pL_k(t-k)^{d_k-1}&d_k\ge2,\end{cases}\quad(a=2),
+\]
+where $L_k$ is the sum of the high coordinates of the zeros of $G_k$ minus that of its poles. We claim
+$\gamma_k(k'+pV)\equiv G_k(k'+pV)\pmod{p^a}$ for all $k,k'\in K$. If $k'\ne k$, every factor of
+$G_k(k'+pV)$ is $(k'-k)\big(1+p(V-\ell)/(k'-k)\big)$, so
+$G_k(k'+pV)\equiv(k'-k)^{d_k}\big(1+p(d_kV-L_k)/(k'-k)\big)\pmod{p^2}$, and the same expansion holds for
+$\gamma_k$ when $a=2$; modulo $p$ both are $(k'-k)^{d_k}$. If $k'=k$, then $G_k(k+pV)=p^{d_k}(U_k/U)(V)$ and
+$\gamma_k(k+pV)$ both have Gauss valuation at least $d_k$, which is at least $a$ unless $\gamma_k=G_k$.
+Therefore $g=\prod_k\gamma_k$ is a monic polynomial of degree $p-2$ with
+$g(k'+pV)\equiv G(k'+pV)\pmod{p^a}$ for every $k'\in K$.
+
+\emph{Step 3.} Since $U$ has Gauss valuation $0$, Step~1 gives
+$pF_n(k+pV)\equiv U(V)\,g(k+pV)/D_k\pmod{p^a}$. For fixed $V$ the polynomial $T\mapsto g(T+pV)$ has degree
+$p-2$, and $\sum_{k\in K}g(k+pV)/D_k$ is the coefficient of $T^{p-1}$ in its Lagrange interpolation at the
+$p$ nodes $k\in K$; it vanishes identically. Summing over $k$ proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:tracegain}
+Under the hypothesis of Lemma~\ref{lem:trace}, $\ord(A_n)\ge c+a+1$ and $\ord(B_n)\ge c+a-2$. Hence both
+coordinates of $2d_{25n}^3(A_n,B_n)$ are divisible by $p^{\,b+a}$, where $b=c+1$.
+\end{proposition}
+\begin{proof}
+Let $\operatorname{Tr}(V)=\sum_{k\in K}F_n(k+pV)$, of Gauss valuation $\ge a-1$. If $-j=k+p\ell$ with $k\in K$
+then $\ell=-\lfloor(j+\eta)/p\rfloor$; these high coordinates form a set $\Lambda$ of consecutive integers
+in $[-\lfloor(23n+\eta)/p\rfloor,0]$. Any two of them differ by at most $21n/p+1<p$, and $-\ell<p$ for all
+of them because $23n+\eta\le38n<p^2$. Near
+$V=\ell\in\Lambda$,
+\[
+ \operatorname{Tr}(V)=\frac{\mathsf a_\ell}{(V-\ell)^2}+\frac{\mathsf b_\ell}{V-\ell}+\cdots,\qquad
+ \mathsf a_\ell=\sum_{j}\frac{\alpha'_j}{p^2},\quad\mathsf b_\ell=\sum_j\frac{\beta'_j}{p},
+\]
+the sums over the poles $-j$ with high coordinate $\ell$. All other singularities of
+$\operatorname{Tr}$ come from factors $k+j+pV$ with $p\nmid k+j$, which have Gauss valuation $0$ and are
+units at every integer $V$. Thus $\prod_{\ell\in\Lambda}(V-\ell)^2\operatorname{Tr}(V)=\mathcal N(V)/\mathcal D(V)$
+with a polynomial $\mathcal N$ of Gauss valuation $\ge a-1$ and $\mathcal D(\ell_0)$ a unit for every integer
+$\ell_0$. Since the differences of elements of $\Lambda$ are units, evaluating this function and its derivative at
+$\ell_0\in\Lambda$ shows $\ord(\mathsf a_{\ell_0})\ge a-1$ and $\ord(\mathsf b_{\ell_0})\ge a-1$.
+
+Now $A_n/C_n=\sum_j\alpha'_j=p^2\sum_\ell\mathsf a_\ell$ has valuation at least $a+1$. In
+$B_n/C_n=\sum_j(\alpha'_jH^{(3)}_{j+\eta}+\frac12\beta'_jH^{(2)}_{j+\eta})$ split each harmonic number into the terms
+with index divisible by $p$ and the rest. For $-j$ with high coordinate $\ell$ we have
+$\lfloor(j+\eta)/p\rfloor=-\ell$, so the first kind contributes
+\[
+ \frac1p\sum_{\ell\in\Lambda}\Big(H^{(3)}_{-\ell}\,\mathsf a_\ell+\tfrac12H^{(2)}_{-\ell}\,\mathsf b_\ell\Big),
+\]
+of valuation at least $a-2$ because $-\ell<p$. The rest is a combination of the $\alpha'_j$ and
+$\beta'_j$ with $p$-integral coefficients, and $\ord(\alpha'_j)\ge\min_kh_k+2=1$,
+$\ord(\beta'_j)\ge\min_kh_k+1=0$ by Lemma~\ref{lem:termwise}. As $a\le2$, $\ord(B_n/C_n)\ge a-2$. Finally
+multiply by $C_nd_{25n}^3$, of valuation $c+3$.
+\end{proof}
+
+\subsection{The table}\label{sec:table}
+
+For a cell $I$ of the Farey partition of order $40$ and for each of the two regimes $n<p$ and $n>p$
+define
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item $b=c+2+\min_kh_k$ (the same in both regimes);
+\item $q$, the first-period bound of the preceding subsection (regime $n<p$ only);
+\item $f$ (regime $n<p$) and $t$ (regime $n>p$): the largest $a\in\{0,1,2\}$ such that $\min_kh_k=-1$ and
+the hypothesis of Lemma~\ref{lem:trace} for this $a$ holds for at least one integer cutoff
+$\eta\in[2n,15n]$;
+\item $v_0=\max(q,b+f)$ and $v_1=b+t$.
+\end{itemize}
+By Lemma~\ref{lem:termwise}, the first-period bound and Proposition~\ref{prop:tracegain}, both
+coordinates of the cleared row are divisible by $p^{v_0}$ if $n<p$ and by $p^{v_1}$ if $n>p$. It remains to
+see that $b,q,f,t$ depend only on the cell and to compute them.
+
+Write $n/p=\mathsf N+x$ with $\mathsf N=\lfloor n/p\rfloor$ and $x\in(0,1)$. In the class $y=k/p$, the zeros
+of the block $(un,(u+13)n]$ have high coordinates forming an interval of integers whose endpoints are
+$\lfloor ux-y\rfloor+1+u\mathsf N$ and $\lfloor(u+13)x-y\rfloor+(u+13)\mathsf N$, and similarly for the pole
+blocks; so each $U_k$ is described by a list of integer intervals with endpoints of the form
+(slope)$\cdot\mathsf N$ + (constant), the constants depending only on the position of $y$ among the walls
+$\fr{mx}$, $m\in\{0,2,4,13,15,17,-2,-3,-21,-23\}$. A function $U_k$ is encoded by the signed discrete
+derivative of its multiplicity function, and two such encodings that agree as symbolic lists define
+the same $U_k$ for every $\mathsf N\ge1$. Changing the cutoff $\eta$ moves the classes beyond the cutoff
+back by one period, that is, raises their high coordinates by one. The program
+\file{round17/r17/z3winner/native/trace.py} tries as cutoffs the wall residues and the integers just
+before them. Only one admissible cutoff is needed for each nonzero value of $f$ or $t$, so restricting
+the candidates can only lower the table. For $\mathsf N\ge1$ the interval $[2n,15n]$ contains every
+residue class; for $\mathsf N=0$ a cutoff is admitted only if a representative lies in $[2n,15n]$, a
+condition that is again constant on cells. The program \file{check.py} in the same directory computes
+$b,q,f,t$ for all $490$ cells with exact rational arithmetic, at every wall point and every open gap in
+$y$, and reproduces the file \file{cells.tsv}, whose eight columns are the endpoints of the cell and
+$v_0,v_1,q,b,f,t$. In the periodic regime the hypotheses are verified on the symbolic lists and therefore hold for
+every $\mathsf N\ge1$; as a consistency check, exact substitution of $\mathsf N=1,\dots,8$ in
+\file{round18/z3search/periods.py} gives the same values. This proves Theorem~B(ii). (In the audit the
+hypotheses were re-evaluated pointwise, with every cutoff, at $10{,}426$ pairs $(n,p)$; the values
+agreed with the table in every case.)
+
+\begin{remark}
+The first hypothesis holds on $88$ cells and the second on $14$ of them, in each regime. The weight $v_0$
+takes the values $0,1,2,3,4$ on $101,172,138,75,4$ cells, and $v_1$ on $105,170,136,75,4$ cells.
+Table~\ref{tab:cells} lists both, merged into $120$ runs.
+\end{remark}
+
+\input{cells_table.tex}
+
+\subsection{Sharpness, and a ceiling for the trace lemma}
+
+\begin{remark}[witnesses]\label{rem:z3wit}
+For each of the $490$ cells and each $\mathsf N\in\{0,1,2\}$ for which an eligible prime exists
+($474+490+490=1{,}454$ cases) the file \file{round17/r17/z3winner/witness/witnesses.tsv} gives an eligible
+pair $(n,p)$, $n\le664$, $p\le227$, at which the smaller valuation of the two cleared coordinates is exactly
+the table entry; in the $16$ remaining first-period cells every prime exceeds $25n$. For instance the
+cell $(\frac2{29},\frac1{14})$ has entry $4$, attained at $(n,p)=(3,43)$ and $(46,43)$, and
+$(n,p)=(17578,839)$, with $\mathsf N=20$ in the cell $(\frac{19}{20},\frac{20}{21})$, has valuations
+$(7,4)$. Note $839^2=703921>40\cdot17578=703120$.
+\end{remark}
+
+\begin{remark}[the second order is the limit of the lemma]
+For an odd prime $p$ let $F(t)=1/(t(t-1))$ with representatives $0,\dots,p-1$. The two classes of degree
+$-1$ have $U=1/V$, every other class has $U_k/U=V$, and the polynomial lift in the proof is exact. Yet
+\[
+ \sum_{k=0}^{p-1}F(k+pV)=\frac1{pV-1}-\frac1{p(V+1)-1}=\frac{p}{(pV-1)(p(V+1)-1)}
+\]
+has Gauss valuation exactly $1$. So the conclusion of Lemma~\ref{lem:trace} under (H2) cannot be improved
+to $p^3$ from the hypotheses alone.
+\end{remark}
+
+\section{Analytic certificates}\label{app:an}
+
+\subsection{The integral for \texorpdfstring{$\zeta(2)$}{zeta(2)}}\label{app:z2an}
+
+\begin{lemma}\label{lem:transforms}
+Let $\eta\ge0$ be an integer and, for a function $g$, write
+\[
+ \mathcal T_\eta[g]=\frac1{2\pi i}\int_{\re s=-\eta-1/2}\Big(\frac\pi{\sin\pi s}\Big)^2g(s)\,\dd s ,
+\]
+the line being directed upwards. Then for every integer $j\ge-\eta$ and every polynomial $P$,
+\[
+ \mathcal T_\eta\Big[\frac1{s-j}\Big]=-\big(\zeta(2)-H^{(2)}_{j+\eta}\big),\qquad\mathcal T_\eta[P]=J_\eta(P).
+\]
+\end{lemma}
+\begin{proof}
+Close the contour to the right; the kernel decays exponentially away from the real axis and the
+vertical sides at half-integers contribute $O(1/\text{abscissa})$, respectively geometrically small terms. At
+an integer $m\ne j$ the residue of $(\pi/\sin\pi s)^2/(s-j)$ is $-(m-j)^{-2}$, and at $m=j$ it is
+$\pi^2/3=2\zeta(2)$. Summing over $m\ge-\eta$ and taking the clockwise orientation into account gives the
+first formula. For the second, let $-1<x<0$ and $w=s+\eta$. The same closure gives
+\[
+ \frac1{2\pi i}\int_{\re w=-1/2}\Big(\frac{\pi}{\sin\pi w}\Big)^2(1+x)^w\,\dd w=-\sum_{m\ge0}\log(1+x)\,(1+x)^m=\frac{\log(1+x)}{x}
+ =\sum_{v\ge0}\frac{(-x)^v}{v+1},
+\]
+and both sides are holomorphic near $x=0$; comparing the coefficients of $x^v$ gives
+$\mathcal T_\eta\big[\binom{s+\eta}{v}\big]=(-1)^v/(v+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{P-prop:z2int}]
+Let $\widetilde R(t)=\frac{(11n)!}{(8n)!^3}\prod_{v=0}^2(t+vn+1)_{8n}/(t+11n+1)_{11n+1}$ and $s=-t-11n-1$. Then
+$(t+11n+1)_{11n+1}=(-1)^{N+1}\prod_{j=0}^N(s-j)$ and $(t+vn+1)_{8n}/(8n)!=\binom{s+(11-v)n}{8n}$, so
+$\widetilde R(t)=-R(s)=-W(s)-\sum_jc_j/(s-j)$. The kernel $(\pi/\sin\pi t)^2$ is invariant under the
+substitution. The substitution reverses the orientation of the line and changes the sign of $\dd t$, and
+the two changes of sign cancel. For
+$c=\eta-11n-\frac12$ with an integer $\eta\in[2n,9n]$ the line becomes $\re s=-\eta-\frac12$, and
+Lemma~\ref{lem:transforms} gives
+\[
+ \frac1{2\pi i}\int_{\re t=c}\Big(\frac\pi{\sin\pi t}\Big)^2\widetilde R(t)\,\dd t
+ =\sum_jc_j\big(\zeta(2)-H^{(2)}_{j+\eta}\big)-J_\eta(W)=a_n\zeta(2)-b_n .
+\]
+The factors $(t+vn+1)_{8n}$ vanish on $[-8n,-1]$, $[-9n,-n-1]$, $[-10n,-2n-1]$, so $\widetilde R$ has a zero of
+order at least two at every integer of $[-9n,-n-1]$, and its poles lie in $[-22n-1,-11n-1]$. Hence the
+integrand is holomorphic in the strip $-9n-1<\re t<-n$ and the integral does not depend on $c$ there.
+\end{proof}
+
+\subsection{The coefficient \texorpdfstring{$a_n$}{a\_n}}
+
+Since $a_n=\sum_j(-1)^j\binom NjF(j)=(-1)^N\Delta^NF(0)$ and
+$F(s)=[X_9^{8n}X_{10}^{8n}X_{11}^{8n}]\prod_u(1+X_u)^{un}\,\mathsf T^s$ with $\mathsf T=\prod_u(1+X_u)$,
+\begin{equation}\label{eq:gf}
+ (-1)^Na_n=\big[X_9^{8n}X_{10}^{8n}X_{11}^{8n}\big]\ \mathcal P(X)^n,\qquad
+ \mathcal P(X)=\prod_{u=9}^{11}(1+X_u)^{u}\,(\mathsf T-1)^{11}.
+\end{equation}
+The polynomial $\mathcal P^n$ has nonnegative coefficients and the coefficient in question is positive
+(for instance $(\mathsf T-1)^{11n}$ contains $X_9^{4n}X_{10}^{4n}X_{11}^{3n}$). Hence for all $x_u>0$
+\[
+ 0<(-1)^Na_n\le G(x)^n,\qquad G(x)=\mathcal P(x)\prod_ux_u^{-8}.
+\]
+At the rational point $x_u=8/(u+d-8)$, $d=16.77620639524419$, directed rational logarithms give
+$\log G(x)<38.16873290960620=u_2$ (\file{round17/r16/cmf2/arch/verify_cmf2_arch.py}; the value is
+$38.16873290960617\ldots$), and a fortiori $\log G(x)<u_2'=38.168732909607$
+(\file{round18/padic/coefficient_bound.py}). This proves the first part of
+Proposition~\ref{P-prop:z2an}(i) and the sign $(-1)^na_n>0$ of Proposition~\ref{P-prop:z2int}. The point
+is close to the unique minimizer of $G$: in the variables
+$\log x_u$, $\log G$ is strictly convex, and its critical point satisfies $x_u=8/(u+\mathsf c-8)$ with
+$\mathsf c>11$ the root of $(\mathsf c-11)\prod_u(\mathsf c+u)=\mathsf c\prod_u(\mathsf c+u-8)$.
+
+\subsection{The contour estimate for \texorpdfstring{$\zeta(2)$}{zeta(2)}}
+
+Write $t=n\tau$. With $\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$ applied to the three factors $1/\Gamma(t+vn+1)$,
+\[
+ \Big(\frac\pi{\sin\pi t}\Big)^2\widetilde R(t)=\pm\frac{\sin\pi t}{\pi}\cdot\frac{(11n)!}{(8n)!^3}\cdot
+ \frac{\prod_{\alpha\in\{8,9,10,11\}}\Gamma(n(\tau+\alpha)+1)\ \prod_{\beta\in\{0,1,2\}}\Gamma(n(-\tau-\beta))}{\Gamma(n(\tau+22)+2)},
+\]
+with a sign $\pm=(-1)^{3n+3}$. List the Gamma factors as $\Gamma(nw+s)^{\epsilon}$ with $w=k\tau+c$:
+$(\epsilon,k,c,s)=(+,1,\alpha,1)$ for $\alpha=8,9,10,11$; $(+,-1,-\beta,0)$ for $\beta=0,1,2$; $(-,1,22,2)$; and
+the factorials $(\mathsf an)!^{\epsilon}$ as $(+,11)$ and three times $(-,8)$. Define, with principal
+logarithms,
+\[
+ \Phi(\tau)=\sum\epsilon\,w\log w+\sum_{\mathrm{fact}}\epsilon\,\mathsf a\log\mathsf a-i\pi\tau,\qquad
+ \mathsf A(\tau)=\prod w^{\epsilon(s-1/2)}\prod_{\mathrm{fact}}\mathsf a^{\epsilon/2}.
+\]
+By Binet's formula, $\log\Gamma(z)=(z-\frac12)\log z-z+\frac12\log2\pi+\mu(z)$ with $|\mu(z)|\le1/(12\re z)$ for
+$\re z>0$. Shifts are handled exactly by $\Gamma(z+1)=z\Gamma(z)$; the row with $s=2$ contributes in
+addition the term $\log(1+1/(nw))$ to the error. The terms in $n\log n$ and in $n$ cancel because
+$\sum\epsilon w+\sum_{\mathrm{fact}}\epsilon\mathsf a=13-13=0$, the powers of $n$ add up to $n^{-2}$, and the
+powers of $2\pi$ to $(2\pi)^2$. Let $-8<\sigma<-2$, so that every $w$ has positive real part on the line $\re\tau=\sigma$ and is real and
+positive at $\tau=\sigma$. Splitting $\sin\pi t$ into two exponentials, whose contributions are complex
+conjugates of each other up to sign, one obtains
+\begin{equation}\label{eq:J2}
+ r_n=(-1)^n\,\frac2n\,\im J_n,\qquad J_n=\int_{\R}\mathsf A(\sigma+iy)\,e^{\,n\Phi(\sigma+iy)+E_n(y)}\,\dd y,\qquad|E_n|<\frac1n .
+\end{equation}
+(On the line used below the sum of the Binet bounds and of the shift term is less than $0.25/n$.)
+
+Let $\tau_*=\sigma+i\eta_*$ be the root with positive imaginary part of $13\tau^3+471\tau^2+3338\tau+7920$
+($\tau_*\approx-4.22728+2.01585\,i$). The equation $\exp\Phi'(\tau)=1$ is this cubic, and the directed check
+$|\im\Phi'(\tau_*)|<0.01$ fixes the branch, so $\Phi'(\tau_*)=0$. On the line $\re\tau=\sigma$ all $w$ have real
+part $x=\re w\in(2,18)$. Since $\re\Phi''=\sum\epsilon\,x/(x^2+y^2)$, every $x$ of a positive row is smaller
+than the $x$ of the negative row, and $\sum\epsilon x=13>0$, we have $\re\Phi''>0$ on the whole line. Hence
+$y\mapsto\re\Phi(\sigma+iy)$ is strictly concave with its maximum at $\eta_*$. The certificate
+\file{verify_cmf2_arch.py} establishes by rational interval arithmetic, with
+$\mathsf C=\Phi''(\tau_*)$ and $\mathsf A_*=\mathsf A(\tau_*)$:
+\begin{gather*}
+ -24.46784213193006<\re\Phi(\tau_*)<-24.46784213193003,\\
+ \re\mathsf C>1.28,\qquad|\mathsf C|<1.30,\qquad e^{-5}<|\mathsf A_*|<e^{-4},\\
+ |\Phi'''|<0.53,\qquad|(\log\mathsf A)'|<1\quad\text{on the line.}
+\end{gather*}
+(The audit found $\re\Phi(\tau_*)=-24.467842131930047$, $\mathsf C=1.28091+0.18125\,i$, $|\mathsf A_*|=e^{-4.8043}$,
+$\sup|\Phi'''|=0.3108$, $\sup|(\log\mathsf A)'|=0.8110$.)
+
+\emph{Bound for every $n$.} For $|v|=|y-\eta_*|\le\frac12$, $\re\Phi''>1.28-0.53/2>1$; outside, by concavity,
+$\re\Phi\le\re\Phi(\tau_*)-\frac18-\frac12(|v|-\frac12)$. Also $|\mathsf A|\le10^4$ on the line. Integrating
+gives $|r_n|<10^7e^{-h_2n}$ for all $n\ge1$.
+
+\emph{Gaussian approximation for $n\ge1000$.} Put $u=\sqrt n\,v$. On $|v|\le\frac12$,
+$n(\Phi-\Phi(\tau_*))=-\mathsf Cu^2/2+\rho$ with $|\rho|\le0.09|u|^3/\sqrt n\le0.045u^2$, and
+$|\log(\mathsf A/\mathsf A_*)|+|E_n|\le|u|/\sqrt n+1/n\le0.501$. Using $|e^z-1|\le|z|e^{|z|}$, $e^{0.501}<2$ and
+$\re\mathsf C/2-0.045>\frac12$, the error of replacing the integrand by $\mathsf A_*e^{n\Phi(\tau_*)}e^{-\mathsf Cu^2/2}$
+on the central interval is at most
+\[
+ 2\int_{\R}e^{-u^2/2}\Big(\frac{|u|+0.09|u|^3}{\sqrt n}+\frac1n\Big)\dd u<\frac{4.8}{\sqrt n}+\frac{5.1}n
+\]
+in units of $|\mathsf A_*|e^{n\re\Phi(\tau_*)}/\sqrt n$; the two tails of the true integral and of the Gaussian
+contribute less than $0.001$. Therefore
+\begin{equation}\label{eq:gauss2}
+ \Big|\sqrt n\,e^{-n\Phi(\tau_*)}J_n/\mathsf A_*-\sqrt{2\pi/\mathsf C}\Big|<0.2\qquad(n\ge1000).
+\end{equation}
+With $|\sqrt{2\pi/\mathsf C}|<\sqrt{2\pi/1.28}<2.22$ and $|\mathsf A_*|<e^{-4}$, \eqref{eq:J2} gives
+$|r_n|<2e^{-4}(2.22+0.2)\,n^{-3/2}e^{-h_2n}<0.09\,n^{-3/2}e^{-h_2n}$ for $n\ge1000$.
+
+\emph{Independence.} $2\im\Phi(\tau_*)\bmod2\pi\in(2.0858,2.0859)$. The phases of the main term at $n,n+2,n+4$
+therefore have circular gaps $2.0858\ldots$, $2.0858\ldots$ and $2\pi-4.1717\ldots<2.113$; so one of them is
+within $1.057$ of $\pi/2$ and another within $1.057$ of $-\pi/2$. For these two indices
+$\im\big(\sqrt n e^{-n\re\Phi(\tau_*)}J_n/|\mathsf A_*|\big)$ has opposite signs and absolute value at least
+$\cos(1.057)\sqrt{2\pi/1.30}-0.2>0.48\cdot2.19-0.2>0$. The outer sign in \eqref{eq:J2} and the sign of $a_j$ are
+the same at the three indices, so $r_j/a_j$ takes both signs and the two rows are not proportional. This proves
+Proposition~\ref{P-prop:z2an}(ii),(iii).
+
+\subsection{The contour estimate for \texorpdfstring{$\zeta(3)$}{zeta(3)}}
+
+\begin{proof}[Proof of Proposition~\ref{P-prop:z3int}]
+The formula for $\alpha_j$ is Proposition~\ref{prop:z3base}. Since $F_n=O(t^{-2})$, $\sum_j\beta_j=0$. Closing the
+contour to the right, the residue of $(\pi/\sin\pi t)^2F_n$ at an integer $m>c$ is $F_n'(m)$: at
+$m\le15n$ it vanishes because $F_n$ has a zero of order at least two, at $15n<m\le17n$ the pole is simple,
+and beyond it is a double pole of the kernel. Hence the right side of the proposition equals
+$-\tfrac12C_n\sum_{m>\eta}F_n'(m)$ for any integer $\eta\in[2n,15n]$. With $F_n'(t)=\sum_j\big(-2\alpha_j'(t+j)^{-3}-\beta_j'(t+j)^{-2}\big)$ and $\sum_j\beta_j'=0$
+this is $\sum_j\alpha_j(\zeta(3)-H^{(3)}_{j+\eta})-\tfrac12\sum_j\beta_jH^{(2)}_{j+\eta}=A_n\zeta(3)-B_n$.
+\end{proof}
+
+Write $t=n\tau$ and $F_n=\prod_{e\in\{0,2,4\}}\Gamma(t-en)\,\Gamma(t+2n)\Gamma(t+3n)\big/\big(\prod_{s\in\{13,15,17\}}\Gamma(t-sn)\,
+\Gamma(t+21n+1)\Gamma(t+23n+1)\big)$. Reflecting the three factors $1/\Gamma(t-sn)$ gives
+\[
+ \Big(\frac\pi{\sin\pi t}\Big)^2F_n(t)=(-1)^{45n}\frac{\sin\pi t}\pi\cdot
+ \frac{\prod_e\Gamma(n(\tau-e))\ \prod_s\Gamma(n(s-\tau)+1)\ \Gamma(n(\tau+2))\Gamma(n(\tau+3))}{\Gamma(n(\tau+21)+1)\Gamma(n(\tau+23)+1)} .
+\]
+The rows $(\epsilon,k,c,\mathsf s)$ are $(+,1,-e,0)$, $(+,-1,s,1)$, $(+,1,2,0)$, $(+,1,3,0)$, $(-,1,21,1)$,
+$(-,1,23,1)$, and the factorials of $C_n$ are $(+,19)$, $(+,20)$ and three times $(-,13)$. Define $\Phi$ and
+$\mathsf A$ by the same formulas as for $\zeta(2)$. Now $\sum\epsilon w=0$ and $\sum_{\mathrm{fact}}\epsilon\mathsf a=0$,
+the powers of $n$ add up to $n^{-5/2}$ and the powers of $2\pi$ to $(2\pi)^{5/2}$, and with $\dd t=in\,\dd y$ on a
+line $\re\tau=\sigma$, $4<\sigma<13$:
+\begin{equation}\label{eq:J3}
+ R_n=(-1)^{n+1}\sqrt{2\pi}\,n^{-3/2}\,\im J_n,\qquad J_n=\int_\R\mathsf A(\sigma+iy)e^{\,n\Phi(\sigma+iy)+E_n(y)}\dd y,
+\end{equation}
+where $|E_n|\le\frac1n\big(\sum\frac1{12\re w}+\sum_{\mathrm{fact}}\frac1{12\mathsf a}\big)<\frac{0.1451}{n}$ on the line
+chosen below.
+
+We have $\Phi'(\tau)=\sum_e\log(\tau-e)-\sum_s\log(s-\tau)+\log(\tau+2)+\log(\tau+3)-\log(\tau+21)-\log(\tau+23)-i\pi$, and
+$\exp\Phi'=1$ is equivalent to
+\[
+ \tau(\tau-2)(\tau-4)(\tau+2)(\tau+3)=(\tau-13)(\tau-15)(\tau-17)(\tau+21)(\tau+23),
+\]
+that is, to $810\tau^3-4470\tau^2-178185\tau+1601145=0$. Let $\tau_*=\sigma+i\eta_*$ be its root with positive
+imaginary part; $10.75075<\sigma<10.75076$, $2.84570<\eta_*<2.84571$, and $|\im\Phi'(\tau_*)|<10^{-14}$ gives
+$\Phi'(\tau_*)=0$. On the line $\re\tau=\sigma$ the real parts $x=\re w$ are
+$10.75,8.75,6.75$; $2.25,4.25,6.25$; $12.75,13.75$ for the positive rows and $31.75,33.75$ for the negative
+rows (to two decimals), and $\sum\epsilon x=0$. As each positive $x$ is smaller than both negative ones,
+\[
+ \re\Phi''(\sigma+iy)=\sum\epsilon\frac{x}{x^2+y^2}>\frac{\sum\epsilon x}{31.75^2+y^2}=0 .
+\]
+So $\re\Phi(\sigma+iy)$ is strictly concave in $y$ with maximum at $\eta_*$. The certificate
+\file{round17/r17/z3search/candidate_arch.py} proves by rational interval arithmetic
+\begin{gather*}
+ -63.247508980373<\re\Phi(\tau_*)<-63.247508980372,\\
+ \re\mathsf C>0.86,\qquad|\mathsf C|<0.91,\qquad-8<\log|\mathsf A_*|<-7,\\
+ |\Phi'''|\le\sum\frac1{x^2}<0.34,\qquad|(\log\mathsf A)'|\le\sum\frac1{2x}<0.71\quad\text{on the line}
+\end{gather*}
+(the two sums are $0.33562$ and $0.70383$; the audit found $\re\Phi(\tau_*)=-63.24750898037256$,
+$\re\mathsf C=0.86579$, $|\mathsf C|=0.90116$, $\log|\mathsf A_*|=-7.8618$).
+
+\emph{Bound for every $n$.} For $|v|\le\frac12$, $\re\Phi''>0.86-0.17=0.69$; hence
+$\re\Phi\le\re\Phi(\tau_*)-0.08-0.34(|v|-\frac12)$ for $|v|\ge\frac12$. All $|w|$ lie between $(1+|y|)/2$ and
+$34(1+|y|)$, the positive exponents in $\mathsf A$ sum to $\frac32$ and the negative ones to $-\frac72$, and
+the factorial constant is $\sqrt{380/2197}<1$; so $|\mathsf A|<5000$. Integrating over the central interval
+and the two tails gives $|R_n|<\sqrt{2\pi}\cdot5000\,e\,(1+2/0.34)\,e^{-h_3n}<10^6e^{-h_3n}$ for all $n\ge1$.
+
+\emph{Gaussian approximation for $n\ge1000$.} With $u=\sqrt nv$ and $|v|\le\frac12$: the cubic remainder is
+at most $0.34|u|^3/(6\sqrt n)\le0.34u^2/12$, the amplitude and Binet errors at most
+$0.71|u|/\sqrt n+1/n\le0.356$, and $e^{0.356}<1.5$, $0.43-0.34/12>0.4$. Therefore the central error is at most
+\[
+ 1.5\int_\R e^{-0.4u^2}\Big(\frac{0.71|u|+0.34|u|^3/6}{\sqrt n}+\frac1n\Big)\dd u
+ =\frac{3.19375}{\sqrt n}+\frac{4.2038}{n}<\frac{3.2}{\sqrt n}+\frac{4.3}n ,
+\]
+using $\int|u|e^{-0.4u^2}=2.5$ and $\int|u|^3e^{-0.4u^2}=6.25$. The tails of the true integral cost at most
+$10^4e^{8+1/n}e^{-0.08n}/(0.34\sqrt n)$ and those of the Gaussian at most $4e^{-0.86n/8}/(0.86\sqrt n)$, each below
+$0.0005$. Hence
+\begin{equation}\label{eq:gauss3}
+ \Big|\sqrt n\,e^{-n\Phi(\tau_*)}J_n/\mathsf A_*-\sqrt{2\pi/\mathsf C}\Big|<0.12\qquad(n\ge1000),
+\end{equation}
+and with $|\sqrt{2\pi/\mathsf C}|<\sqrt{2\pi/0.86}<3$ and $|\mathsf A_*|<e^{-7}$, \eqref{eq:J3} gives
+\[
+ |R_n|<\sqrt{2\pi}\,(3+0.12)\,e^{-7}\,n^{-2}e^{-h_3n}<0.01\,n^{-2}e^{-h_3n}\qquad(n\ge1000).
+\]
+
+\emph{Independence.} $-2.84<2\im\Phi(\tau_*)+20\pi<-2.80$ (the value is $-2.81985$). The three phases at
+$n,n+2,n+4$ have circular gaps $2.8199$, $2.8199$ and $0.6435$, all below $2.84$, so one phase is within $1.42$
+of $\pi/2$ and another within $1.42$ of $-\pi/2$. There the imaginary part of the main term has absolute
+value at least $\cos(1.42)\sqrt{2\pi/0.91}>0.39>0.12$, so $\im J_j$ has opposite signs at the two indices.
+The sign in \eqref{eq:J3} is the same at the three indices and $A_j>0$; hence the rows are not proportional. This proves
+Proposition~\ref{P-prop:z3an}(ii),(iii).
+
+\subsection{The coefficient \texorpdfstring{$A_n$}{A\_n}}
+
+Let $\phi(w)=w\log w$, $\phi(0)=0$. From $\binom NK\le N^N/(K^K(N-K)^{N-K})$ and the formula for $\alpha_j$,
+$\alpha_j\le e^{nG(j/n)}$ with
+\begin{multline*}
+ G(x)=\phi(19)+\phi(20)-3\phi(13)+\sum_{s\in\{13,15,17\}}\phi(x+s)-\sum_{e\in\{0,2,4\}}\phi(x+e)\\
+ -\phi(x-2)-\phi(x-3)-\phi(21-x)-\phi(23-x)
+\end{multline*}
+on $[3,21]$. Here $G''(x)=\sum_s\frac1{x+s}-\sum_e\frac1{x+e}-\frac1{x-2}-\frac1{21-x}-\frac1{x-3}-\frac1{23-x}<0$, so $G$ is
+strictly concave, and a supporting line at a rational point shows $\max G<87.053512862758=u_3$ (the
+maximum is $87.0535128627577\ldots$, at $x_*=15.98298\ldots$). With $18n+1$ terms this gives
+Proposition~\ref{P-prop:z3an}(i), first part.
+
+\begin{lemma}[Fourier bound]\label{lem:fourier}
+For $0<K<N$ and $\varrho=K/N$,
+\[
+ \binom NK\varrho^K(1-\varrho)^{N-K}\le\max_k\Pr\big(\mathrm{Bin}(N,\varrho)=k\big)\le\sqrt{\frac{\pi}{8N\varrho(1-\varrho)}} .
+\]
+\end{lemma}
+\begin{proof}
+$\Pr(\mathrm{Bin}(N,\varrho)=k)=\frac1{2\pi}\int_{-\pi}^\pi(1-\varrho+\varrho e^{i\theta})^Ne^{-ik\theta}\dd\theta$ and
+$|1-\varrho+\varrho e^{i\theta}|^2=1-4\varrho(1-\varrho)\sin^2(\theta/2)$. With $\sin(|\theta|/2)\ge|\theta|/\pi$ on
+$[-\pi,\pi]$ and $1-x\le e^{-x}$ the integral is at most
+$\frac1{2\pi}\int_\R e^{-2N\varrho(1-\varrho)\theta^2/\pi^2}\dd\theta=\sqrt{\pi/(8N\varrho(1-\varrho))}$.
+\end{proof}
+
+\emph{Refined bound for $A_n$.} On $(3,21)$, $G''<-\frac1{x-2}-\frac1{21-x}-\frac1{x-3}-\frac1{23-x}\le-\frac4{19}-\frac4{20}<-\frac25$.
+The derivative $G'(x)$ is the logarithm of
+$\prod_s(x+s)\,(21-x)(23-x)\big/\big(\prod_e(x+e)\,(x-2)(x-3)\big)$, which is $>1$ at $x=6$ and $<1$ at $x=18$; so the
+maximizer $x_*$ lies in $(6,18)$ and $G(x)\le u_3-(x-x_*)^2/5$ on $[3,21]$. For $4\le j/n\le20$ each of the
+five binomials $\binom NK$ in $\alpha_j$ has $K\ge n$ and $N-K\ge n$, hence $N\varrho(1-\varrho)\ge n/2$, and by
+Lemma~\ref{lem:fourier} it is at most $n^{-1/2}$ times its entropy bound (as $\pi<4$). For $j/n$ outside
+$[4,20]$ we have $|j/n-x_*|\ge2$ and $e^{-n(j/n-x_*)^2/10}\le e^{-2n/5}\le n^{-5/2}$ for $n\ge400000$. In both cases
+\[
+ \alpha_j\le n^{-5/2}e^{u_3n}\exp\Big(-\frac{(j-nx_*)^2}{10n}\Big),\qquad
+ A_n\le n^{-5/2}e^{u_3n}\big(2+\sqrt{10\pi n}\big)\le8\,n^{-2}e^{u_3n}
+\]
+for $n\ge400000$,
+the sum of a Gaussian over the integers being at most its integral plus $2$.
+
+\emph{Refined bound for $a_n$.} Normalize \eqref{eq:gf} at the point $x_u=8/(u+d-8)$ used above: the
+coefficients of $\mathcal P(X)^nx^{\,\cdot}/\mathcal P(x)^n$ form a probability distribution on exponent
+vectors, namely the law of $\mathsf M+(\mathsf B_9,\mathsf B_{10},\mathsf B_{11})$, where the $\mathsf B_u$ are independent
+$\mathrm{Bin}(un,\varrho_u)$ with $\varrho_u=x_u/(1+x_u)=8/(u+d)$ and $\mathsf M$, coming from $(\mathsf T-1)^{11n}$,
+is independent of them. Conditioning on $\mathsf M$ and applying Lemma~\ref{lem:fourier} to each $\mathsf B_u$,
+\[
+ \frac{|a_n|}{G(x)^n}\le\prod_{u=9}^{11}\sqrt{\frac{\pi}{8un\varrho_u(1-\varrho_u)}}<0.0816\,n^{-3/2},
+\]
+so $|a_n|<0.082\,n^{-3/2}e^{u_2'n}$ for all $n\ge1$, with $u_2'=38.168732909607$. This completes the proof of
+Proposition~\ref{P-prop:z2an}.
+
+\section{Prime sums}\label{app:primes}
+
+\subsection{The inequalities used}
+
+Let $\vartheta(x)=\sum_{p\le x}\log p$ and $\psi(x)=\log d_{\lfloor x\rfloor}$. We use the following statements of
+Broadbent, Kadiri, Lumley, Ng and Wilk \cite{BKLNW} (numbering of arXiv:2002.11068v2) and of Rosser and
+Schoenfeld \cite{RS}.
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item[(P1)] \cite[Table~8]{BKLNW}: $|\psi(x)-x|<\varepsilon(b,b')x$ for $e^b\le x\le e^{b'}$, with
+$\varepsilon(100,200)=2.45299\cdot10^{-12}$ and smaller values in every later row up to $b=3000$; and, from the
+introduction of \cite{BKLNW}, $|\psi(x)-x|<4.60\cdot10^{-14}x$ for $x\ge e^{3000}$.
+\item[(P2)] \cite[Corollary~2.1]{BKLNW}: $\vartheta(x)\le(1+1.93378\cdot10^{-8})x$ for all $x\ge0$.
+\item[(P3)] \cite[Corollary~15.1]{BKLNW}: for $\log11<b\le19\log10$ and all $x\ge e^b$,
+$|\psi(x)-x|\le\max(0.94e^{-b/2},1.93378\cdot10^{-8})\,x$.
+\item[(P4)] \cite[Theorem~13, (3.36)]{RS}: $\psi(x)-\vartheta(x)<1.4262\sqrt x$ for $x>0$.
+\end{itemize}
+From (P1) and the elementary bound
+$0\le\psi(x)-\vartheta(x)=\sum_{k\ge2}\vartheta(x^{1/k})\le\sqrt x(\log x)^2/\log2$, whose relative size at $x\ge e^{100}$
+is below $2\cdot10^4(3/8)^{50}<1.1\cdot10^{-17}<\varepsilon-2.45299\cdot10^{-12}$, we get
+\begin{equation}\label{eq:epsA}
+ |\psi(x)-x|\le\varepsilon x,\qquad|\vartheta(x)-x|\le\varepsilon x\qquad(x\ge e^{100}),\qquad\varepsilon=2.46\cdot10^{-12}.
+\end{equation}
+From (P2), (P3) with $b=\min(\log x,19\log10)$, and (P4), for all $x\ge11$:
+\begin{equation}\label{eq:pract}
+ \vartheta(x)\le(1+2\cdot10^{-8})x,\quad\psi(x)\le(1+2\cdot10^{-8})x+\sqrt x+12,\quad
+ \vartheta(x)\ge(1-2\cdot10^{-8})x-2.37\sqrt x-12 .
+\end{equation}
+(The constants $12$ are slack; $0.94+1.4262<2.37$.) The file \file{round17/r16/legacy/prime/table8.txt}
+transcribes the rows of Table~8 used in (P1), and \file{prime_join.py} checks their monotonicity.
+
+\subsection{Sharp accounting: proof of Proposition~\ref{P-prop:sharp}}
+
+Let $w$ be a step function on $(0,1)$ with nonnegative integer values, and suppose that for a set of
+primes $p$ the cleared row is divisible by $p^{w(\fr{n/p})}$. Decompose $w$ into superlevel intervals:
+$w=\sum_i[a_i<x<b_i]$ almost everywhere, where adjacent cells with $w\ge m$ are merged for each level
+$m$. If $p$ does not divide $n$ and exceeds every denominator of the breakpoints, $\fr{n/p}$ is never a
+breakpoint, so merging is harmless. The primes with $n/p\in(j+a,j+b)$ are those in the interval
+$(n/(j+b),n/(j+a))$, and
+\begin{equation}\label{eq:window}
+ \sum_{n/(j+b)<p<n/(j+a)}\log p=\vartheta\Big(\frac n{j+a}\Big)-\vartheta\Big(\frac n{j+b}\Big)
+ \ge n\Big(\frac{1-\varepsilon}{j+a}-\frac{1+\varepsilon}{j+b}\Big)
+\end{equation}
+by \eqref{eq:epsA}, provided $n/(j+b)\ge e^{100}$. (The right endpoint $n/(j+a)$ is not itself a prime
+larger than the denominator of $a$, because that denominator would divide it; so the open window and
+the half-open one contain the same primes.) Fix $N=2^{192}$, $J=10^{10}$ and $n\ge N$. Since
+$N>3^{100}(J+1)>e^{100}(J+1)$ and $N>50(J+1)^2$, every window with $j<J$ satisfies the proviso and consists of
+primes $p>\sqrt{50n}$. Omitting windows only weakens the bound, because each window sum is nonnegative.
+
+For a single interval $(a,b)$, $s=(a+b)/2$ and integers $T<L\le J$, we bound the sum of \eqref{eq:window}
+over $j_0\le j<L$ from below as follows.
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item For $j_0\le j<T$: exactly, rounding $1/(j+a)$ down and $1/(j+b)$ up to multiples of $10^{-22}$.
+\item For $T\le j<L$: $\frac1{j+a}-\frac1{j+b}=\frac{b-a}{(j+a)(j+b)}\ge\frac{b-a}{(j+s)^2}$, and since
+$g(x)=(x+s)^{-2}$ is convex, $\int_j^{j+1}g\le\frac12(g(j)+g(j+1))$, whence
+\[
+ \sum_{j=T}^{L-1}g(j)\ge\frac1{T+s}-\frac1{L+s}+\frac12\Big(\frac1{(T+s)^2}-\frac1{(L+s)^2}\Big).
+\]
+\item The terms with $\varepsilon$ for $T\le j<L$ total at most
+$\varepsilon\sum_{j=T}^{L-1}\big(\frac1{j+a}+\frac1{j+b}\big)\le2\varepsilon\big(\frac1T+\log\frac LT\big)$.
+\end{itemize}
+
+\emph{$\zeta(2)$.} The weight is $w=h+[\,\cdot\in E]$, with $26$ superlevel intervals, all contained in
+$(\frac1{11},1)$, of total length $\frac{439}{455}$; the windows consist of primes $p<11n$, where Theorem~A
+applies. Take $j_0=0$, $T=12000$ and $L=\min(J,\lfloor(b-a)/(2\varepsilon)-s\rfloor)$ for each interval (beyond this
+$L$ the lower bound \eqref{eq:window} would be negative). With $\psi(12n)+\psi(13n)\le25(1+\varepsilon)n$ the
+program \file{round18/core/sharp2.py} obtains, in exact rational arithmetic,
+\[
+ \frac1n\log s_n\le25(1+\varepsilon)-\sum_{i=1}^{26}(\text{lower bound for interval }i)<10.821222776561056 .
+\]
+\emph{$\zeta(3)$.} The first-period weight $v_0$ has $66$ superlevel intervals, all in $(\frac1{25},1)$, each
+contributing $(1-\varepsilon)/a-(1+\varepsilon)/b$; the periodic weight $v_1$ has $64$, treated as above with
+$j_0=1$, $T=16000$, $L=J$, and $2\varepsilon(1/T+\log(J/T))<28\varepsilon$. The program also adds an allowance
+$10^{-12}>4\log n/n$ for a prime $p>\sqrt{40n}$ dividing $n$, which Theorem~B does not cover; the allowance is
+not needed, because such a prime has $\fr{n/p}=0$ and lies in no window, but it is part of the certified
+number. With $3\psi(25n)\le75(1+\varepsilon)n$ the program
+\file{round18/core/refine.py} obtains
+\[
+ \frac1n\log\frac{s_n}2\le75(1+\varepsilon)+10^{-12}-\sum(\text{lower bounds})<34.908510589923184 .
+\]
+\begin{remark}
+In the audit the period sums were evaluated in closed form,
+$\sum_{j=j_0}^{L-1}\frac1{j+x}=\psi_0(L+x)-\psi_0(j_0+x)$ with the digamma function $\psi_0$, in ball arithmetic. This
+gives the slightly smaller bounds $10.82122277656095$ and $34.90851058971704$. The ideal values (with
+$\varepsilon=0$ and all periods) are $10.82122277312922$ and $34.90851058078193$. The exponents of
+Theorems~\ref{P-thm:z2} and~\ref{P-thm:z3} are obtained from the two displayed bounds, with the value of
+$\varepsilon$ in \eqref{eq:epsA}; a larger $\varepsilon$ would change their last digits.
+\end{remark}
+
+\subsection{Practical covers: proof of Proposition~\ref{P-prop:practical}}
+
+Let $l\le h$ be integers, $(a,b)$ a superlevel interval with $a=a_1/a_2$ in lowest terms, and $j\ge0$. The
+primes $p$ with
+\[
+ \mathsf l:=\Big\lfloor\frac{h}{j+b}\Big\rfloor<p\le\mathsf r:=\Big\lfloor\frac{l\,a_2-1}{j\,a_2+a_1}\Big\rfloor
+\]
+lie in the window $(n/(j+b),n/(j+a))$ for every $n$ with $l\le n\le h$. Hence, for every $n\in[l,h]$,
+\begin{equation}\label{eq:cost}
+ \log s_n\le\Psi(h)-\sum_{(a,b)}\sum_{j<K}\max\Big(0,\ \vartheta^-(\mathsf r)-\vartheta^+\big(\max(\mathsf l,\mathsf c)\big)\Big),
+\end{equation}
+where $\mathsf l<p\le\mathsf r$ is the range of primes just described, $\Psi(h)$ is an upper bound for
+$\psi(12h)+\psi(13h)$, respectively for $3\psi(25h)+4\log(2h)$ (the last term is the same conservative
+allowance for a prime dividing $n$), the cutoff $\mathsf c$ is $\max(60,\lfloor\sqrt{50h}\rfloor)$, respectively
+$\max(40,\lfloor\sqrt{40h}\rfloor)$, and $\vartheta^\pm$ are upper and lower bounds for $\vartheta$. The
+programs \file{round17/r17/join/prime_mesh.cpp} and \file{winning_mesh.cpp} use fixed-point arithmetic with
+scale $2^{28}$: below $2^{27}$ the bounds $\vartheta^\pm$ come from a sieve with logarithms rounded down, the
+rounding error of each prime being below $1000\cdot2^{-28}$; above $2^{27}$ they are the right sides of
+\eqref{eq:pract}. Starting from $l=840000$ (respectively $400000$) the programs choose $h$ adaptively,
+require the right side of \eqref{eq:cost} to be below $10.848\,l$ (respectively $34.965\,l$), and continue
+from $h+1$; they cover all $n<10^{10}$ with $247{,}647$ and $365{,}430$ intervals and $K=260$ and $200$
+periods. All intermediate integers are below $4\cdot10^{16}$ in 64-bit and below $10^{27}$ in 128-bit
+variables. For $n\ge10^{10}$ take $l=h=n$ and use \eqref{eq:pract} for every term: the windows with $j<K$ then lie
+above $11$ and above the cutoffs, the resulting bound for $n^{-1}\log s_n$ is a nonincreasing function of
+$n$, and at $n=10^{10}$ it is below $10.842303905$, respectively $34.948245089$ (\file{run_mesh.py},
+\file{win.py}).
+\begin{remark}
+The audit replayed both covers, read the programs, and compared the true cost with an independent
+sieve at $131$ sampled indices for each constant; the largest values found were $10.834113$ (at
+$n=894178$) and $34.940222$ (at $n=427089$). The covers were not rebuilt independently.
+\end{remark}
+
+\section{Optimal prefactors}\label{app:opt}
+
+\subsection{The join for \texorpdfstring{$\zeta(3)$}{zeta(3)}}
+
+Let $D=h_3-34.965$, $v=u_3+34.965$, $\tau=v/D$, $\kappa=6$, $\lambda=\frac{203}{250}$, $N_0=411170$ and
+$\mathsf L=2^{24}\log2$. By Propositions~\ref{P-prop:z3an} and~\ref{P-prop:practical}, for $j>N_0$ the cleared row
+$(Q_j,P_j)=s_j(A_j,B_j)$ satisfies $|Q_j|\le8\kappa N_0^{-2}e^{vj}$ and $|Q_j\zeta(3)-P_j|\le0.01\,\kappa N_0^{-2}e^{-Dj}$.
+For $q>e^{\mathsf L}$ put
+\[
+ n=\Big\lceil\frac{\log q+\log(0.01\kappa/\lambda)-2\log N_0}{D}\Big\rceil ;
+\]
+then $n>(\mathsf L+\log(0.01\kappa/\lambda)-2\log N_0)/D>411174>N_0$. For the index $j\in\{n,n+2,n+4\}$ with
+$Q_jp-P_jq\ne0$ we get $q|Q_j\zeta(3)-P_j|\le\lambda$ and
+\[
+ |q\zeta(3)-p|\ge\frac{1-\lambda}{|Q_j|}>\frac{(1-\lambda)N_0^2}{8\kappa}\,e^{-5v}\Big(\frac{\lambda N_0^2}{0.01\kappa}\Big)^{\tau}q^{-\tau}.
+\]
+With $0.203>\zeta(3)-1$ this is at least $(\zeta(3)-1)q^{-t}$ as soon as
+\[
+ t\ge\tau+\frac1{\mathsf L}\Big(5v+\log\frac{0.203\cdot8\kappa}{1-\lambda}-2\log N_0+\tau\Big(\log\frac{0.01\kappa}{\lambda}-2\log N_0\Big)\Big),
+\]
+and the right side is below $4.314314718127$ (\file{round18/core/joins3.py}; the bracket is
+$465.40844\ldots$ and $\tau=4.31427469\ldots$). For $2\le q\le e^{\mathsf L}$ use
+Proposition~\ref{P-prop:bridge}: $1/(2q^{5/2})>(\zeta(3)-1)q^{-t}$. At $q=1$ the nearest integer to $\zeta(3)$ is
+$1$. The join for $\zeta(2)$ is given in the paper (\file{round18/padic/practical_join.py}); there the
+least index is $853832>853000\ge840000$.
+
+\subsection{The inequality for \texorpdfstring{$\pi^2$}{pi squared}}
+
+All comparisons in the proof of Theorem~\ref{P-thm:opt} for $\pi^2$ are verified with rational bounds
+$9.86960<\pi^2<9.86961$ in \file{round18/core/check.py}:
+$T-t=5.09668\cdot10^{-7}>\frac1{2000000}$; $(2^{24}-3)/2000000=8.3886\ldots>8$; $6^t<6^{18/5}<640$;
+$256(2-\zeta(2))>90.89>83.46>640(10-\pi^2)$; $2(10-\pi^2)6^{5/2}<23<32$; and
+$\operatorname{dist}(q\pi^2,\Z)q^3>10-\pi^2$ for $2\le q<32$ (the minimum is $2.086$, at $q=2$). The constant
+$\frac1{2000000}$ cannot be made ten times larger, since $T-t<5.1\cdot10^{-7}$.
+
+\section{The continued-fraction bridge}\label{app:bridge}
+
+\begin{proof}[Proof of Proposition~\ref{P-prop:bridge}]
+Let $\xi\in\{\zeta(2),\zeta(3)\}$. \emph{Small denominators.} Let $a/d\le\xi\le(a+1)/d$ with $d=2^{440}$. If
+$P/Q$ and $P'/Q'$ are consecutive convergents of $a/d$ and $Q\le q<Q'$, then
+$|q\,a/d-p|\ge|Q\,a/d-P|$ for all $p$, by the best-approximation property, and hence
+$|q\xi-p|\ge(|Qa-Pd|-q)/d$. With $\mathsf t=\max(2,Q)$, the integer inequalities $|Qa-Pd|>2^{64}$ and
+$4\mathsf t^5(|Qa-Pd|-2^{64})^2>d^2$ therefore give $|q\xi-p|>1/(2q^{5/2})$ for
+$\mathsf t\le q\le\min(2^{64},Q'-1)$; they are checked for all convergents with $Q\le2^{64}$.
+
+\emph{Slabs.} For $2^j\le q\le2^u$ suppose $P/Q$ is a reduced fraction with $Q>2^u$, $2\beta(Q)\le5j$, where
+$\beta(Q)$ is the number of binary digits of $Q$, and $2^{u+1}|Q\xi-P|<1$. Then $Qp-qP$ is a nonzero integer, so
+$Q|q\xi-p|\ge1-q|Q\xi-P|>\frac12$ and $|q\xi-p|>1/(2Q)>1/(2q^{5/2})$, as $Q<2^{\beta(Q)}\le2^{5j/2}\le q^{5/2}$. The program
+\file{round17/r16/legacy/bridges/zeta_cf.cpp} produces such fractions for $31$ slabs covering
+$2^{64}\le q\le2^{2^{24}}$ for each constant and verifies the three conditions with integer arithmetic on
+both endpoints of a dyadic enclosure of $\xi$. The enclosure of $\zeta(2)=\pi^2/6$ uses directed MPFR
+operations; that of $\zeta(3)$ uses two consecutive partial sums of the alternating series
+\[
+ \zeta(3)=\sum_{k\ge0}(-1)^k\frac{(205k^2+250k+77)\,(k!)^{10}}{64\,((2k+1)!)^5}
+\]
+of Amdeberhan and Zeilberger \cite{AZ}, whose terms decrease in absolute value. The minimum of $5j-2\beta(Q)$
+over the slabs is $88$ for $\zeta(2)$ and $92$ for $\zeta(3)$.
+\end{proof}
+\begin{remark}
+In the audit the statement was certified independently, with enclosures from Arb and fractions from a
+separately written half-GCD (minimum surplus $104$ and $106$).
+\end{remark}
+
+\section{Limits of the method: proofs}\label{app:limits}
+
+\subsection{The six-shell obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{P-thm:obstruction}]
+\emph{Census.} For $1\le n\le280$ and every prime $p$ with $n<p<8n$, $p^2>50n$ and $n/p\in E$ ($10{,}877$ pairs) the
+integers $d_{12n}d_{13n}a_n$ and $d_{12n}d_{13n}b_n$ were computed exactly and their $p$-adic valuations
+determined (\file{round18/padic/mesh_certificate.py}, \file{whole_rows.cpp}). In $10{,}855$ cases the
+smaller valuation equals $h(n/p)+1$; in $22$ cases it equals $h(n/p)+2$, for instance
+$(n,p)=(28,61)$ with valuations $(5,4)$ and $h=2$, and $(47,317)$ with $(3,2)$ and $h=0$. The numbers of
+cases of the first kind in the six intervals of $E$ are $8147,974,502,417,534,281$.
+
+\emph{Gaps.} If $J$ is as in the theorem, none of the $10{,}855$ fractions $n/p$ of the first kind lies in
+$J$. These fractions are distinct (their reduced denominators are the primes $p>n$) and cut $E$ into
+$10{,}861$ gaps; each interval of $J$ lies in one gap, so the mass of $J$ is at most the sum of the $99$
+largest gap masses. For a gap $(a,b)$,
+\[
+ \sum_{k\ge0}\int_a^b\frac{\dd x}{(k+x)^2}=\sum_{k\ge0}\Big(\frac1{k+a}-\frac1{k+b}\Big)\le\sum_{k=0}^{15}\frac{b-a}{(k+a)(k+b)}+\frac{b-a}{15+a},
+\]
+and summing the $99$ largest of these upper bounds, with upward rounding, gives less than $0.119430671$;
+the $336$ largest give less than $0.272341625$.
+
+\emph{Comparison.} Let $c_\infty$ be the limit of $n^{-1}\log s_n$ for the weight $h+[\,\cdot\in E]$. The program
+\file{mass_floor.py} proves
+\[
+ 10.82122264951689\le c_\infty\le10.82122289665637
+\]
+(the value is $10.8212227731\ldots$). If
+the rule held, the limiting rate would be at least this number minus the mass of $J$. With the rates
+$u_2,h_2$ the determinant argument reaches the exponent $T$ only if the clearing rate is at most
+$h_2-(h_2+u_2)/T$, which is $10.7015619\ldots$ for $T=4.55$ and $10.5486032\ldots$ for $T=4.5$. The required
+savings therefore exceed $0.119660746$ and $0.272619415$.
+\end{proof}
+\begin{remark}
+In the audit the census was repeated with an independent $p$-adic evaluator: same $10{,}877$ pairs, same
+counts, same $22$ exceptional pairs. The exact masses of the $99$ and $336$ largest gaps are
+$0.119414882$ and $0.272310582$, and with $100$ or $337$ gaps the comparison fails; so the numbers $99$ and
+$336$ are what this census yields. A longer census would raise them.
+\end{remark}
+
+\emph{Whole rows.} The census needs the integers themselves, not only local information. Write
+$F(s)=\sum_{i=0}^{24n}\mathsf f_i\binom si$. Then $a_n=(-1)^N\mathsf f_N$, the terms with $i\le N$ of $R$ are proper, and
+\[
+ J_\eta(W)=\sum_{i=N+1}^{24n}\frac{(-1)^{i-1}\,\mathsf f_i\,\binom{i+\eta}{\eta}\,\big(H_{i+\eta}-H_{N+\eta}\big)}{(i-N)\binom{N+\eta}{\eta}} ,
+\]
+because $J_\eta\big((1+z)^{s-N-1}\big)=(1+z)^{-(N+1+\eta)}\log(1+z)/z$. The coefficients $\mathsf f_i$ satisfy a
+recurrence of fixed order coming from $\mathsf P(s)\,\Delta F(s)=(\mathsf Q(s)-\mathsf P(s))F(s)$ with
+$\mathsf P(s)=\prod_u(s+(u-8)n+1)$, $\mathsf Q(s)=\prod_u(s+un+1)$. The program checks the result against
+the definition for $n\le6$ and against $168$ independently computed residue pairs.
+
+\subsection{Reflection}
+
+\begin{proof}[Proof of Proposition~\ref{P-prop:odd}]
+As in Lemma~\ref{lem:transforms}, for a pole $k<m$ closing to the right gives
+$J\big((t-k)^{-1}\big)=\zeta(2)-H^{(2)}_{m-k-1}$ and $J\big((t-k)^{-2}\big)=2\big(\zeta(3)-H^{(3)}_{m-k-1}\big)$, the
+residue of the kernel times $g$ at a regular integer being $g'$. For a pole $k\ge m$ apply the
+reflection $t\mapsto2m-1-t$, which preserves the kernel and the line: the simple term changes sign and
+the double term does not. Polynomial parts give rational Newton moments. This proves the formula. If
+$F(c-t)=-F(t)$, comparing principal parts at $k$ and $c-k$ gives $A_{c-k}=-A_k$ and $B_{c-k}=B_k$; so
+$\sum_kA_k=0$. For $F(t)=(t+2)^5/((t+2)^2-1)^2$ one has $F=(t+2)+\frac{1/4}{(t+1)^2}+\frac1{t+1}-\frac{1/4}{(t+3)^2}+\frac1{t+3}$, and
+on $\re t=-\frac12$: $J(F)=\frac32+\frac14\cdot2\zeta(3)+\zeta(2)-\frac14\cdot2(\zeta(3)-\frac98)+(\zeta(2)-\frac54)=2\zeta(2)+\frac{13}{16}$.
+\end{proof}
+
+\subsection{Split poles}
+
+\begin{proof}[Proof of Proposition~\ref{P-prop:split}]
+On the line, $\mathsf w(y):=F(-\tfrac12+iy)=\prod_i(1+y^2/a_i^2)\big/\prod_j(1+y^2/b_j^2)>0$. By evenness the residues at
+$-\frac12-b_j$ and $-\frac12+b_j$ are opposite, so $Q=2\sum_{\mathrm{left}}\Res F$; closing the ordinary integral of
+$F$ to the left gives $Q=\pi^{-1}\int_\R\mathsf w$. Since $\sin\pi(-\frac12+iy)=-\cosh\pi y$,
+$J(F)=\frac\pi2\int_\R\mathsf w(y)\operatorname{sech}^2(\pi y)\,\dd y$. Each matched quotient
+$(1+y^2/a_i^2)/(1+y^2/b_{\sigma(i)}^2)$ is at most $\max(1,b_{\sigma(i)}^2/a_i^2)$, the unmatched pole factors are at most
+$1$, and the factor of $b_*$ is $(1+y^2/b_*^2)^{-1}$; hence
+$Q\le b_*\prod_i\max(1,b_{\sigma(i)}^2/a_i^2)$. Conversely $\sum_jb_j^{-2}\le\sum_{k\ge0}(k+\frac12)^{-2}<6$, so
+$\mathsf w(y)\ge e^{-6y^2}>\frac12$ for $|y|\le\frac14$, where also $\operatorname{sech}^2(\pi y)>\frac14$. Thus
+$J(F)\ge\frac\pi2\cdot\frac12\cdot\frac14\cdot\frac12=\frac\pi{32}$.
+\end{proof}
+
+\section{Verification map}\label{app:map}
+
+Table~\ref{tab:map} lists, for each statement, the certificate that supports it and the independent
+check made in the audit. Labels are those printed by \texttt{python3 verify.py -{}-list}.
+
+\begin{table}[!htb]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Statement & Certificate (label) & Independent audit\\
+\midrule
+Theorem A & \texttt{z2/shells}, \texttt{z2/rows-small}, \texttt{z2/witnesses} & exact rows $n\le150$; $p$-adic evaluator, periods up to $10$; chamber conditions on Farey order $120$ and for all $(n,p)$, $p\le500$\\
+Theorem B & \texttt{z3/cells}, \texttt{z3/periods}, \texttt{z3/rows-small}, \texttt{z3/witnesses} & pointwise replay of hypotheses, $10{,}426$ pairs; $19{,}457$ valuations, periods up to $22$; all witnesses\\
+Prop.~\ref{P-prop:z2int}, \ref{P-prop:z3int} & \texttt{z2/quadrature}, \texttt{z3/quadrature} & quadrature on two lines, $n=1,2$\\
+Prop.~\ref{P-prop:z2an} & \texttt{z2/contour}, \texttt{z2/coefficient} & all constants recomputed; \eqref{eq:J2}, \eqref{eq:gauss2} evaluated numerically at $n=1,2$ and at eight $n\ge1000$\\
+Prop.~\ref{P-prop:z3an} & \texttt{z3/contour} & derivation by hand; \eqref{eq:J3}, \eqref{eq:gauss3} evaluated numerically in the same way\\
+Prop.~\ref{P-prop:sharp} & \texttt{z2/sharp-join}, \texttt{z3/sharp-join}, \texttt{primes/table8} & exact period sums in ball arithmetic\\
+Prop.~\ref{P-prop:practical} & \texttt{z2/mesh}, \texttt{z3/mesh} & programs read; $131$ sampled indices each\\
+Prop.~\ref{P-prop:bridge} & \texttt{bridge/cf} & independent Arb and half-GCD certificate\\
+Theorem~\ref{P-thm:opt} & \texttt{z2/practical-join}, \texttt{z3/practical-join}, \texttt{pi2/prefactor} & all constants recomputed; $2\le q\le200000$ for $\pi^2$\\
+Theorem~\ref{P-thm:obstruction} & \texttt{limits/six-shell-census} & census repeated; exact gap masses\\
+Prop.~\ref{P-prop:odd}, \ref{P-prop:split} & \texttt{limits/odd-reflection}, \texttt{limits/split-poles} & checked by hand\\
+\bottomrule
+\end{tabular}
+\caption{Statements, certificates and independent checks.}\label{tab:map}
+\end{table}
+
+\begin{thebibliography}{9}\small
+\bibitem{AZ} T.~Amdeberhan and D.~Zeilberger, Hypergeometric series acceleration via the WZ method,
+Electron. J. Combin. \textbf{4} (1997), no.~2, R3.
+\bibitem{BKLNW} S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng and K.~Wilk, Sharper bounds for the Chebyshev
+function $\theta(x)$, Math. Comp. \textbf{90} (2021), 2281--2315; arXiv:2002.11068v2.
+\bibitem{RS} J.~B.~Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers,
+Illinois J. Math. \textbf{6} (1962), 64--94.
+\end{thebibliography}
+
+\end{document}

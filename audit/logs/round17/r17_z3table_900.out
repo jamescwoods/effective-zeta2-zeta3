@@ -1,0 +1,16 @@
+5680 eligible (n,p) pairs with 40 < p <= 900 (p^2 > 40n, p <= 25n, p not dividing n); largest n 19596, largest period 22
+tests 5680, violations 0  [70 s]
+   period 0: tests 892, violations 0, table value attained exactly in 879
+   period 1: tests 781, violations 0, table value attained exactly in 778
+   period 2: tests 646, violations 0, table value attained exactly in 644
+   period 3: tests 488, violations 0, table value attained exactly in 483
+   period 4: tests 403, violations 0, table value attained exactly in 402
+   period 5: tests 358, violations 0, table value attained exactly in 357
+   period 6: tests 324, violations 0, table value attained exactly in 322
+   period 7: tests 246, violations 0, table value attained exactly in 246
+   period 8+: tests 1542, violations 0, table value attained exactly in 1537
+   period 0: cells sampled 362 of 490; cells where the table value was attained at least once: 358; sampled but never attained: 4 [('18/31', '7/12', 1, 1), ('14/19', '17/23', 3, 1), ('9/31', '7/24', 1, 1), ('19/37', '18/35', 1, 1)]
+   period 1: cells sampled 354 of 490; cells where the table value was attained at least once: 353; sampled but never attained: 1 [('9/31', '7/24', 1, 1)]
+   period 2: cells sampled 314 of 490; cells where the table value was attained at least once: 314; sampled but never attained: 0 []
+   periods >= 3: cells sampled 478 of 490; cells where the table value was attained at least once: 478; sampled but never attained: 0 []
+positive-weight cells: period 0: 389, later: 385; weight histogram v0 {0: 101, 1: 172, 2: 138, 3: 75, 4: 4}, v1 {0: 105, 1: 170, 2: 136, 3: 75, 4: 4}

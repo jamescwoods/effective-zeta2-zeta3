@@ -1,0 +1,9 @@
+zeta(3): ideal prime mass period 0: 38.747133703033, later periods: 1.3443557161852; ideal clearing 34.908510580782; my rigorous bound (eps 2.46e-12, n >= 2^192): 34.908510595528 (claimed c <= 34.908510595529)  [0 s]
+   exponent (u+c)/(h-c) = 4.303681513441 (claimed ceiling 4.303681513442); with the ideal clearing it would be 4.30368151068; prefactor: log2[((1+z) log 12 + (u+c)(N+5))/log 2] = 199.459055 (< 200)
+   practical: c <= 34.965 from n = 400000: exponent 4.31427609274 + bridge loss = 4.31432969098 (claimed 4.314329691); least n when q > 2^(2^24): 411176 (>= 400000: True)
+   Leibtag et al. limit for comparison 4.4197; Round 16 4.419648266699; improvement 0.115967
+zeta(2): weights h + [E] on 1102 Farey-60 cells (max 3); ideal mass period 0: 13.225674325674, later: 0.95310290119646; ideal clearing 10.821222773129; my rigorous bound: 10.821222780619 (claimed c <= 10.821222783833)  [1 s]
+   claimed c 10.821222783833: exponent 3.58989684139396 (claimed ceiling 3.589896841394); prefactor log2[((1+z) 2 + (u+c)(5 + 2^192))/.69] = 198.149746 (< 199)
+   my rigorous c: exponent 3.58989684031293 (claimed ceiling 3.589896841394); prefactor log2[((1+z) 2 + (u+c)(5 + 2^192))/.69] = 198.149746 (< 199)
+   practical: c <= 10.848 from n = 840000: exponent 3.59892078299; with bridge loss [(1+z) log 2 + 5(u+c)]/(2^24 log 2): 3.59894213217 (claimed 3.598943); least n when q > 2^(2^24): 853834
+   practical: c <= 10.848 from n = 840000: exponent 3.59892078299; with bridge loss [(1+z) log 4 + 5(u+c)]/(2^24 log 2): 3.59894240629 (claimed 3.598943); least n when q > 2^(2^24): 853834

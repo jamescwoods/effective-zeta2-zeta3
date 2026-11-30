@@ -1,0 +1,13 @@
+zeta(2): log G(z) at the rational point = 38.168732909606171 (bound used u = 38.168732909607: True); product of the three Fourier-Gauss factors = 0.081561136 (a0 = 0.082: True)
+   remainder constant 2 e^-4 (sqrt(2 pi/1.28) + .2) = 0.088485317 (e0 = 0.09: True)
+   M = 787319000; least n for q > 2^(2^24): > 853832.0711 (needs > 853000 and >= 840000: True); tau = 3.5989207829872; loss L = 144.286000523 (claimed < 144.28600053); exponent tau + L/(2^24 log 2) <= 3.59893319033158 (claimed 3.598933190332: True); C = .36 > 2 - zeta(2) = 0.35506593: True
+   (their lambda = 25/32 = .78125; best lambda on a grid of 1/1000: 0.783 giving 3.598933190330)
+zeta(3): sqrt(2 pi) (3 + .12) e^-7 = 0.0071315372 (e0 = 0.01: True); 2 + sqrt(10 pi j) <= 8 sqrt(j) for j >= 1: True; G'' bound 4/19 + 4/20 = 0.410526 > 2/5; exp(-2j/5) <= j^(-5/2) at j = 400000: True
+   odds(6) = 406.2734 > 1 > odds(18) = 0.2826
+   least n for q > 2^(2^24): > 411174.6775 (needs > 411170 and >= 400000: True); tau = 4.3142746970376; bracket = 465.408442910 (claimed < 465.408443); exponent <= 4.31431471812649 (claimed 4.314314718127: True); beta = .203 > zeta(3) - 1 = 0.20205690: True
+pi^2: T - t = 5.0966800e-7 > 1/2000000 = 5e-7: True (and not > 1/200000 = 5e-6: False); (2^24 - 3)/2000000 = 8.3886065 > 8; 6^t = 631.705069 < 640: True; 256 (2 - zeta(2)) = 90.8968789 > 640 (10 - pi^2) = 83.4531833: True; 2 c 6^(5/2) = 22.9969931 < 32: True
+   q = 1: dist = 0.130395598911 = 10 - pi^2 = 0.130395598911
+   2 <= q <= 200000: min of dist(q pi^2, Z) q^3 = 2.0863296 at q = 2 (needs > 10 - pi^2 = .1304 on 2 <= q < 32; min on that range: 2.0863296)
+   direct check of the full statement dist(q pi^2, Z) >= (10 - pi^2) q^(-3.5989337) for 2 <= q <= 200000: True
+   2 mu(zeta(2)) = 9.1797936778962320 (claimed 9.179793677896232)
+[2 s]

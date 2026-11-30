@@ -1,0 +1,4 @@
+zeta(3) witnesses.tsv: 1454 rows ({0: 474, 1: 490, 2: 490} by period), 1454 distinct cell-period pairs, 438 distinct n, max n 664, max p 227: eligible, inside the stated cell, g = table weight and my p-adic minimum valuation = g exactly: failures 0  [2 s]
+   exterior.tsv: 16 rows, all with p > 25n in cells below 1/25 and C*Q a p-unit: failures 0; cells without a period-0 witness: 16, all below 1/25: True
+zeta(2) local_sharpness.tsv: 183 rows ({0: 89, 1: 94} by period), 34 inside E, max n 209: p^2 > 50n, n/p in the stated cell, expected = my h + [E], and exact cleared valuation of my own row = expected: failures 0  [611 s]
+   rows with p > 13n (no deletion claimed there): 0

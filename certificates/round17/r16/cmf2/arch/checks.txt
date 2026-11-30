@@ -1,0 +1,2 @@
+CMF zeta2, largest ordinate modulus < exp(-24.46784213193003 n), n>=1000
+coefficient <= exp(38.16873290960620 n), every integer n>=1; block rank {n,n+2,n+4} n>=1000

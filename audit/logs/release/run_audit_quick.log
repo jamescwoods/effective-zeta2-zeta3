@@ -1,0 +1,20 @@
+PASS  formula/z2-row               0.6 s   Proposition 2.1 as printed: exact row and Barnes integral on two lines, n = 1, 2
+PASS  appendix/lemma-A5           15.4 s   Lemma A.5 and Corollary A.6 as printed, every residue class for n <= 24
+PASS  appendix/contour            52.0 s   Appendix C: contour identities with signs at n = 1, 2; Gaussian comparisons at eight n >= 1000
+PASS  z2/chambers                  4.7 s   chamber conditions on the Farey partition of order 120 and for all pairs with p <= 200
+PASS  z2/exact-rows               32.2 s   exact rows n <= 80: eta-independence, baseline clearing, exponent h + [f in E] at every prime
+PASS  z2/rates                     5.0 s   growth and decay of exact rows up to n = 120 against the analytic rates
+PASS  z3/exact-rows               24.5 s   exact rows n <= 40: clearing, positivity, saddle constants, p-adic evaluator against exact rows
+PASS  z3/quadrature                1.2 s   Proposition 2.2: quadrature in ball arithmetic on two lines, n = 1, 2
+PASS  z3/table                     0.5 s   the 490-cell table against p-adic valuations, every eligible pair with p <= 100
+PASS  z3/replay                    4.0 s   pointwise replay of the termwise and trace hypotheses, every cutoff, p <= 73
+PASS  primes/masses-r17            1.2 s   prime masses and clearing rates with independent accounting (Round 17 values)
+PASS  sharp/clearing-rates         0.6 s   Proposition 5.2 and Theorems 1.1, 1.2: exact period sums in ball arithmetic
+PASS  joins/prefactors             1.7 s   Theorem 1.3: prefactor constants, both joins, and the pi^2 statement
+PASS  bridge/zeta2                41.1 s   Proposition 6.2 for zeta(2): independent certificate (Arb enclosure, own half-GCD)
+PASS  bridge/zeta3                56.3 s   Proposition 6.2 for zeta(3): independent certificate (Arb enclosure, own half-GCD)
+All 15 audit programs passed (quick set, 242 s).
+
+real	4m1.787s
+user	3m59.447s
+sys	0m0.531s

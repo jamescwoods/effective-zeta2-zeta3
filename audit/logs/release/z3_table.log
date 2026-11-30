@@ -1,0 +1,10 @@
+1482 eligible (n,p) pairs with 40 < p <= 100 (p^2 > 40n, p <= 25n, p not dividing n); largest n 235, largest period 2
+tests 1482, violations 0  [0 s]
+   period 0: tests 823, violations 0, table value attained exactly in 808
+   period 1: tests 592, violations 0, table value attained exactly in 582
+   period 2: tests 67, violations 0, table value attained exactly in 67
+   period 0: cells sampled 394 of 490; cells where the table value was attained at least once: 390; sampled but never attained: 4 [('14/19', '17/23', 3, 1), ('35/36', '36/37', 0, 1), ('9/31', '7/24', 1, 1), ('9/17', '17/32', 2, 1)]
+   period 1: cells sampled 356 of 490; cells where the table value was attained at least once: 353; sampled but never attained: 3 [('3/11', '11/40', 3, 1), ('9/31', '7/24', 1, 1), ('24/37', '13/20', 2, 1)]
+   period 2: cells sampled 57 of 490; cells where the table value was attained at least once: 57; sampled but never attained: 0 []
+   periods >= 3: cells sampled 0 of 490; cells where the table value was attained at least once: 0; sampled but never attained: 0 []
+positive-weight cells: period 0: 389, later: 385; weight histogram v0 {0: 101, 1: 172, 2: 138, 3: 75, 4: 4}, v1 {0: 105, 1: 170, 2: 136, 3: 75, 4: 4}

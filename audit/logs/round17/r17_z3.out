@@ -1,0 +1,28 @@
+exact rows: brute-force partial fractions of C_n F_n equal my closed forms at n = 1, 2; the row is the same for eta = 2n, 9n, 15n and changes at eta = 2n-1 and 15n+1  [0 s]
+cubic identity checked; tau* = (10.7507510356808 + 2.84570284030469j); |F'(tau*)| = 4.59e-41; Re F* = -63.24750898037256184 (claimed in (-63.247508980373, -63.247508980372)); Re C = 0.865790928 (> .86), |C| = 0.901157296 (< .91); log|A*| = -7.86179981 (in (-8,-7))
+   on the vertical (|y| <= 500): sup |F'''| = 0.225428 (claimed < .34 via sum 1/x^2 = .3356); sup |(log A)'| = 0.703823 (claimed < .71 via sum 1/(2x) = .70382); min Re F'' = 1.007e-6 (> 0); min Re F'' on |y - eta| <= 1/2: 0.793007 (> .69)
+   real parts of the ten gamma arguments: ['10.751', '8.7508', '6.7508', '2.2492', '4.2492', '6.2492', '12.751', '13.751', '31.751', '33.751'] (all in (2,34)); sum 1/x^2 = 0.335615202, sum 1/(2x) = 0.703823226
+   Im F* = -32.8258524489; step 2 Im F* + 20 pi = -2.819851826 (claimed in (-2.84,-2.80)); cyclic gaps 2.819852, 2.819852, 0.6434817 (all < 2.84); cos(1.42) = 0.150225; sqrt(2 pi/.91) cos(1.42) = 0.394742 (> .12); Gaussian error 3.2/sqrt(1000) + 4.3/1000 + .001 = 0.1065 (< .12)
+   Gaussian constants: 1.5 int exp(-.4u^2)(.71|u| + .34|u|^3/6) du = 3.19375 (claimed < 3.2); 1.5 sqrt(pi/.4) = 4.20374 (< 4.3)
+coefficient rate: max of G on [3,21] = 87.05351286275768 at v = 15.98298355 (claimed bound 87.053512862758)
+   rows n <= 10  [30 s]
+   rows n <= 20  [31 s]
+   rows n <= 30  [34 s]
+   rows n <= 40  [40 s]
+exact rows n = 1..40: 2 d_{25n}^3 (A_n, B_n) integral in 40 rows; every C A_j integral and every d C B_j integral in 40 rows; A_n > 0 always
+|U_n| exact / saddle prediction, log|U_n|/n (limit -63.2475), log A_n/n (bound 87.0535), sign of U_n:
+   n=1: 0.972352  -71.12750736  79.19660134  +
+   n=2: 0.9617014  -66.94613908  82.43971499  -
+   n=3: 0.9586146  -66.57969416  83.7090724  +
+   n=4: 0.9813078  -65.45216329  84.40199208  +
+   n=5: 0.9814152  -65.24003718  84.84335112  -
+   n=6: 0.9880663  -64.88023477  85.15111105  -
+   n=10: 0.9950988  -64.4356649  85.81011486  -
+   n=15: 0.9951101  -64.01680274  86.17058825  +
+   n=20: 0.995988  -63.84730995  86.36257722  -
+   n=25: 0.9963474  -63.76895867  86.48292536  +
+   n=30: 0.998753  -63.72717715  86.56587544  +
+   n=35: 0.9979265  -63.62692012  86.62673357  -
+   n=40: 0.998008  -63.58163112  86.6734072  +
+my p-adic evaluator versus exact rows at all 3280 eligible (n,p) with n <= 40: 0 disagreements []
+   (3,43) exact cleared valuations: (7, 4)

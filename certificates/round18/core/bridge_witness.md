@@ -1,0 +1,10 @@
+# Independent replay of exported continued-fraction witnesses
+
+The banked public certifier zeta_cf.cpp accepts three arguments: z=2 or 3, top (128 through 2^27), and optionally the output witness file. Each line of that file is j u P Q, with decimal slab endpoints and hexadecimal numerator P and denominator Q. To replay the two bundled small samples:
+
+    python bridge_witness.py 2 128 bridge2_small.hex
+    python bridge_witness.py 3 128 bridge3_small.hex
+
+To regenerate the full archive-sized calculation, compile the C++ source with MPFR and GMP, run the executable with z, 16777216 and a user-selected witness filename, then pass the same arguments to the Python checker. The Python checker only uses public MPFR zeta calls and Python integer arithmetic. On a little-endian LP64 host it decodes the standard MPFR significand from 64-bit GMP limbs. Alternatively --arb selects a Python-FLINT zeta interval. Full witnesses contain very large hexadecimal integers, and pure Python multiplication and gcd at the largest sizes can be substantially slower than C++/GMP. The full high-precision MPFR zeta evaluation is likewise potentially expensive. Here the independent Python replay was exercised at top=128 for both values; the existing all-period certificates were not replaced by the small test.
+
+For a slab 2^j≤q≤2^u, the verified dyadic enclosure gives |Qζ−P|<2^{−u−1}. Since Q>2^u and P,Q are coprime, |Qp−qP|≥1 for every integer p. Thus |qζ−p|>1/(2Q)>1/(2q^{5/2}) by 2 bitlength(Q)≤5j. Adjacent slabs share endpoints. The range 2≤q≤2^64 uses the continued fractions of a floor approximation a/2^440 to ζ. For consecutive convergent denominators Q≤q<Q', the error of a/2^440 against any integer multiple of q is bounded below by its error at the convergent denominator Q (best approximations of the second kind). Subtract 2^64/2^440 to cover the zeta rounding for every q in this range, and check the desired inequality after squaring. The checker also rejects truncated, out-of-order and surplus slabs.

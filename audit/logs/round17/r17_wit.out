@@ -1,0 +1,2 @@
+zeta(3) witnesses.tsv: 1454 rows ({0: 474, 1: 490, 2: 490} by period), 1454 distinct cell-period pairs, 438 distinct n, max n 664, max p 227: eligible, inside the stated cell, g = table weight and my p-adic minimum valuation = g exactly: failures 0  [2 s]
+   exterior.tsv: 16 rows, all with p > 25n in cells below 1/25 and C*Q a p-unit: failures 0; cells without a period-0 witness: 16, all below 1/25: True

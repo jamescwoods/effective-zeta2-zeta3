@@ -1,0 +1,31 @@
+== zeta2: saddle (-4.227281417762519 + 2.015847286667828j)  Re Phi* -24.46784213193004667  C (1.28091331 + 0.181250121j)  log|A*| -4.8042707
+   2 Im Phi* mod 2 pi = 2.085815803
+   n=1: formula -5.07988414871515e-13  exact row -5.07988414871515e-13  rel.diff 5.45e-17
+   n=2: formula -2.19444003343025e-24  exact row -2.19444003343024e-24  rel.diff 1.79e-16
+   max n|E_n| over samples: 0.0656952  (claimed < 1)
+   n=1000: |normalized J - sqrt(2pi/C)| = 0.00022211 (< 0.2)   r_n e^(hn) n^1.5 = 0.034668046 (|.| < 0.09)
+   n=1001: |normalized J - sqrt(2pi/C)| = 0.000221888 (< 0.2)   r_n e^(hn) n^1.5 = -0.026207339 (|.| < 0.09)
+   n=1002: |normalized J - sqrt(2pi/C)| = 0.000221666 (< 0.2)   r_n e^(hn) n^1.5 = -0.0082662347 (|.| < 0.09)
+   n=1003: |normalized J - sqrt(2pi/C)| = 0.000221445 (< 0.2)   r_n e^(hn) n^1.5 = 0.034534921 (|.| < 0.09)
+   n=1004: |normalized J - sqrt(2pi/C)| = 0.000221225 (< 0.2)   r_n e^(hn) n^1.5 = -0.02652496 (|.| < 0.09)
+   n=2000: |normalized J - sqrt(2pi/C)| = 0.000111058 (< 0.2)   r_n e^(hn) n^1.5 = 0.033474347 (|.| < 0.09)
+   n=5000: |normalized J - sqrt(2pi/C)| = 4.44242e-5 (< 0.2)   r_n e^(hn) n^1.5 = 0.027913138 (|.| < 0.09)
+   n=20000: |normalized J - sqrt(2pi/C)| = 1.11062e-5 (< 0.2)   r_n e^(hn) n^1.5 = -0.021268379 (|.| < 0.09)
+   signs of r at 1000,1002,1004: [1, -1, -1]
+== zeta3: saddle (10.75075103568075 + 2.845702840304689j)  Re Phi* -63.24750898037256184  C (0.865790928 + 0.249981081j)  log|A*| -7.8617998
+   2 Im Phi* mod 2 pi = 3.463333481
+   n=1: formula 1.28740752014066e-31  exact row 1.28740752014066e-31  rel.diff 8.33e-17
+   n=2: formula -7.10104758424833e-59  exact row -7.10104758424807e-59  rel.diff 3.66e-14
+   max n|E_n| over samples: 0.0964384  (claimed < 1)
+   n=1000: |normalized J - sqrt(2pi/C)| = 0.000208188 (< 0.12)   r_n e^(hn) n^2.0 = -0.0024074089 (|.| < 0.01)
+   n=1001: |normalized J - sqrt(2pi/C)| = 0.00020798 (< 0.12)   r_n e^(hn) n^2.0 = 0.0012132157 (|.| < 0.01)
+   n=1002: |normalized J - sqrt(2pi/C)| = 0.000207773 (< 0.12)   r_n e^(hn) n^2.0 = 0.0020187497 (|.| < 0.01)
+   n=1003: |normalized J - sqrt(2pi/C)| = 0.000207565 (< 0.12)   r_n e^(hn) n^2.0 = -0.0018599323 (|.| < 0.01)
+   n=1004: |normalized J - sqrt(2pi/C)| = 0.000207359 (< 0.12)   r_n e^(hn) n^2.0 = -0.0014229116 (|.| < 0.01)
+   n=2000: |normalized J - sqrt(2pi/C)| = 0.000104096 (< 0.12)   r_n e^(hn) n^2.0 = 0.0014108638 (|.| < 0.01)
+   n=5000: |normalized J - sqrt(2pi/C)| = 4.16391e-5 (< 0.12)   r_n e^(hn) n^2.0 = 0.002493543 (|.| < 0.01)
+   n=20000: |normalized J - sqrt(2pi/C)| = 1.04099e-5 (< 0.12)   r_n e^(hn) n^2.0 = 0.0025358177 (|.| < 0.01)
+   signs of r at 1000,1002,1004: [-1, 1, -1]
+== zeta3 coefficient: maximizer x* = 15.9829835528, max G = 87.0535128627576759 (u3 = 87.053512862758)
+== pi^2: min over 2<=q<32 of dist(q pi^2, Z) q^3 = 2.0863296 at q = 2  (10 - pi^2 = 0.1303956)
+ALL CHECKS PASSED

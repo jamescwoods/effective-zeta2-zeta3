@@ -1,0 +1,43 @@
+SHA256SUMS: 161 files verified (before)
+PASS  primes/table8                  0.0 s   Inequality (6): Table 8 of Broadbent et al. gives |psi(x)-x|, |theta(x)-x| < 2.46e-12 x for x >= e^100
+PASS  z2/shells                      0.1 s   Theorem A, chamber certificate: single signature and deg Q < p-1 on the six intervals
+PASS  z2/rows-small                  0.4 s   Theorem A: exact rows n = 1..8 stay integral after the full prime deletion
+PASS  z2/witnesses                   1.1 s   Section 3.5: 183 exact witnesses, the exponent of Theorem A is attained on every cell in periods 0 and 1
+PASS  z2/contour                     0.3 s   Proposition 4.1: growth, decay and three-index independence for the zeta(2) row
+PASS  z2/quadrature                  6.2 s   Proposition 2.1: exact zeta(2) rows against direct quadrature of the Barnes integral (n = 1, 2)
+PASS  z2/quadrature-digits           0.1 s   rational enclosure of the printed zeta(2) contour values
+PASS  z3/cells                       4.8 s   Theorem B: regenerates the 490-cell table from the kernel and compares it with cells.tsv
+PASS  z3/periods                     2.1 s   Theorem B: exact substitution in periods 1..8 reproduces all 490 periodic weights
+PASS  z3/rows-small                  0.4 s   Theorem B: exact rows n = 1..8 stay integral after the full prime deletion
+PASS  z3/trace-sharpness             0.0 s   Appendix B.5: the second-order trace lemma cannot be raised to third order in general
+PASS  z3/witnesses                  28.5 s   Section 3.5: 1,454 witnesses, the exponent of Theorem B is attained on every cell in periods 0, 1, 2
+PASS  z3/witnesses-exact           487.8 s   Section 3.5: the same witnesses from whole exact integer rows (GMP)
+PASS  z3/anchors                     6.9 s   independent finite anchor test of the trace hypotheses
+PASS  z3/cells-independent           1.8 s   independent partial-fraction rows n = 1..10 against the table
+PASS  z3/deep-periods                4.6 s   exact p-adic valuations in periods 3, 5, 8, 12 and 20
+PASS  z3/quadrature                  8.5 s   Proposition 2.2: exact zeta(3) rows against direct quadrature of the Barnes integral (n = 1, 2)
+PASS  z3/quadrature-digits           0.1 s   rational enclosure of the printed zeta(3) contour values
+PASS  z3/contour                     0.3 s   Proposition 4.2: growth, decay and three-index independence for the zeta(3) row
+PASS  z2/sharp-join                  0.2 s   Theorem 1.1 and Proposition 5.2: clearing rate c <= 10.821222776561056, mu(zeta(2)) <= 4.589896838948116
+PASS  z3/sharp-join                  0.6 s   Theorem 1.2 and Proposition 5.2: clearing rate c <= 34.908510589923184, mu(zeta(3)) <= 5.303681512391999
+PASS  z2/coefficient                 0.0 s   Proposition 4.1(i): positive-coefficient bound for the zeta(2) row
+PASS  z2/practical-join              0.0 s   Theorem 1.3: linear exponent 3.598933190332 for zeta(2) at the optimal prefactor
+PASS  z3/practical-join              0.0 s   Theorem 1.3: linear exponent 4.314314718127 for zeta(3) at the optimal prefactor
+PASS  z2/mesh                       45.5 s   Proposition 6.1: practical clearing rate c <= 10.848 for every n >= 840000 (integer sieve and tail)
+PASS  z3/mesh                      107.2 s   Proposition 6.1: practical clearing rate c <= 34.965 for every n >= 400000 (integer sieve and tail)
+PASS  bridge/cf                    172.9 s   Proposition 6.2: |q xi - p| > 1/(2 q^(5/2)) for 2 <= q <= 2^(2^24), xi = zeta(2), zeta(3)
+PASS  bridge/witness-2               0.0 s   independent check of exported continued-fraction witnesses for zeta(2)
+PASS  bridge/witness-3               0.0 s   independent check of exported continued-fraction witnesses for zeta(3)
+PASS  pi2/prefactor                  0.2 s   Theorem 1.3 for pi^2: the finite comparisons for |q pi^2 - p| >= (10 - pi^2) q^(-3.5989337)
+PASS  limits/six-shell-census       23.6 s   Theorem 7.1: whole-row valuations for n <= 280 and the 99- and 336-interval bounds
+PASS  limits/whole-rows             32.3 s   whole integer rows against 168 independent p-local residue pairs
+PASS  limits/odd-reflection          5.7 s   reflection identities and the differentiated kernel (Proposition 7.2)
+PASS  limits/even-family             3.0 s   the explicit even family has no small linear forms for n <= 32
+PASS  limits/split-poles            22.2 s   exact rows for the mirror-split family (Proposition 7.3)
+PASS  limits/row-engine             26.5 s   independently derived row engine on seven kernel profiles
+SHA256SUMS: 161 files verified (after)
+All 36 checks passed (full mode, 994 s).
+
+real	16m34.148s
+user	16m26.004s
+sys	0m2.114s

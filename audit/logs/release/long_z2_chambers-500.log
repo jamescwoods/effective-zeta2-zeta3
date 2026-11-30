@@ -1,0 +1,3 @@
+Part 1 (Farey order 120): open gaps inside E: 464, failures 0; Farey points inside E (singletons): 458, failures 0; open gaps outside E where both conditions happen to hold: 0 of 3922  [2 s]
+   maximal runs outside E where the same argument would apply: []
+Part 2: all (n,p) with 8 <= p <= 500, p^2 > 50n, p <= 13n, {n/p} in E: 14947 pairs (of which 35 with p < 60; largest period 9); failures 0; digit minimum differs from the real minimum in 0  [19 s]

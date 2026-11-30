@@ -1,0 +1,12 @@
+zeta(2): my weights h + [E] give 26 superlevel arcs, total length 439/455 (claimed 26 and 439/455), smallest left endpoint 1/11
+   exact period sums with their cutoffs L = min(J, floor((b-a)/(2 eps) - d)): c <= 10.8212227765609513   (claimed ceiling 10.821222776561056: True)
+   with L = J = 10^10 for every arc: c <= 10.8212227766040562
+   exponent from the claimed c: 1 + (u+c)/(h-c) <= 4.58989683894811598 (claimed ceiling 4.589896838948116: True); from my c: 4.58989683894808077
+   log2 of the additive loss: 198.143180 (< 199)
+   ideal cost (eps = 0, all periods): 10.82122277312922
+zeta(3): 66 head arcs, 64 tail arcs; exact period sums 1 <= j < 10^10 with their 10^-12 allowance for p | n: c <= 34.9085105897170415   (claimed ceiling 34.908510589923184: True)
+   with the actual p | n charge 4 log(n)/n at n = 2^192: c <= 34.9085105897160415
+   exponent from the claimed c: <= 5.30368151239199894 (claimed ceiling 5.303681512391999: True); from my c: 5.30368151235341909
+   log2 of the additive loss: 199.459055 (< 200)
+   ideal cost (eps = 0, all periods): 34.90851058078193
+   (not claimed) per-arc cutoffs as in the zeta(2) file would give c <= 34.9085105894800218, exponent 5.30368151230906054  [1 s]

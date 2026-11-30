@@ -1,0 +1,13 @@
+validation: my p-adic evaluator vs my exact rows on all 2234 eligible (n,p), n <= 45: disagreements 0  [10 s]
+archive local_sharpness.tsv: 183 rows, 34 inside E, max n 209: inside the stated cell, expected = my h + [E], exact minimum cleared valuation = expected: failures 0  [13 s]
+deep periods: 458 sampled (n,p), 100 < p <= 317, n >= 2p, p^2 > 50n (largest n 1942, largest period 6): violations of v >= h + [E]: 0  [374 s]
+   period 2, outside E: 99 tests, attained in 98
+   period 2, inside E: 147 tests, attained in 145
+   period 3, outside E: 38 tests, attained in 36
+   period 3, inside E: 85 tests, attained in 84
+   period 4, outside E: 18 tests, attained in 18
+   period 4, inside E: 39 tests, attained in 39
+   period 5, outside E: 6 tests, attained in 5
+   period 5, inside E: 24 tests, attained in 23
+   period 6, outside E: 1 tests, attained in 1
+   period 6, inside E: 1 tests, attained in 1

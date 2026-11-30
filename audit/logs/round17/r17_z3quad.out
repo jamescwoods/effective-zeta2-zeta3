@@ -1,0 +1,6 @@
+n = 1: exact U_n = A_n zeta(3) - B_n = 1.28740752014065823001239112074026564385586163e-31
+   line Re t = 35/4: trapezoid step 1/8 agrees with the exact row to 126 relative decimal digits, step 1/16 to 229 (ball radius/|U| 1.30e-417)  [0 s]
+   line Re t = 23/2: trapezoid step 1/8 agrees with the exact row to 91 relative decimal digits, step 1/16 to 189 (ball radius/|U| 1.30e-418)  [0 s]
+n = 2: exact U_n = A_n zeta(3) - B_n = -7.10104758424806724921413937941752103804827661e-59
+   line Re t = 69/4: trapezoid step 1/8 agrees with the exact row to 198 relative decimal digits, step 1/16 to 198 (ball radius/|U| 3.44e-417)  [1 s]
+   line Re t = 45/2: trapezoid step 1/8 agrees with the exact row to 174 relative decimal digits, step 1/16 to 198 (ball radius/|U| 7.92e-419)  [1 s]

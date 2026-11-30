@@ -1,0 +1,12 @@
+n=1: (A,B) from the Round 17 definition is the same for eta = 2n, 2n+1, 5n, 9n: True; equals my Round 16 Barnes row up to sign: A = +1 q, B = +1 r; outside the window (eta = 2n-1, 9n+1) the value changes: [True, False]  [0 s]
+n=2: (A,B) from the Round 17 definition is the same for eta = 2n, 2n+1, 5n, 9n: True; equals my Round 16 Barnes row up to sign: A = -1 q, B = -1 r; outside the window (eta = 2n-1, 9n+1) the value changes: [True, False]  [0 s]
+n=3: (A,B) from the Round 17 definition is the same for eta = 2n, 2n+1, 5n, 9n: True; equals my Round 16 Barnes row up to sign: A = +1 q, B = +1 r; outside the window (eta = 2n-1, 9n+1) the value changes: [True, False]  [0 s]
+   n <= 25: tests 738, violations 0, attained 724, baseline failures 0  [1 s]
+   n <= 50: tests 2725, violations 0, attained 2689, baseline failures 0  [6 s]
+   n <= 75: tests 5880, violations 0, attained 5816, baseline failures 0  [25 s]
+exact rows n = 1..80: lcm(1..12n) lcm(1..13n) (A,B) integral in all but 0 rows (no extra factor 2 used); primes p > sqrt(50n), p <= 13n: 6641 tests, 0 violations of v_p >= h + [f in E], bound attained in 6576
+   period 0, f in E: False -> tests 5524, violations 0, attained 5467
+   period 0, f in E: True -> tests 1054, violations 0, attained 1048
+   period 1, f in E: False -> tests 56, violations 0, attained 54
+   period 1, f in E: True -> tests 7, violations 0, attained 7
+witnesses (n,p) -> (h, in E, cleared valuations A, B): {}

@@ -1,0 +1,2 @@
+n = 1: a_n = -227851403437350 (sign (-1)^n a_n > 0: True); r_n = a_n zeta(2) - b_n = -5.079884148715153276795902e-13; integral on Re t = -21/4 and -7/2 agrees with r_n (sign included) to 180 and 103 relative digits  [0 s]
+n = 2: a_n = 3100028861412579395135094199326 (sign (-1)^n a_n > 0: True); r_n = a_n zeta(2) - b_n = -2.194440033430245392760547e-24; integral on Re t = -41/4 and -13/2 agrees with r_n (sign included) to 192 and 186 relative digits  [1 s]

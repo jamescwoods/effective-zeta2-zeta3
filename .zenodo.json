@@ -1,0 +1,67 @@
+{
+  "title": "Effective irrationality measures for ζ(2), π² and ζ(3) from periodic prime cancellation in Barnes-type integrals",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Paper, proof appendix and complete verification repository for <em>Effective irrationality measures for &zeta;(2), &pi;<sup>2</sup> and &zeta;(3) from periodic prime cancellation in Barnes-type integrals</em>.</p><p><strong>Results.</strong> For all integers p and q &ge; 1: |q&zeta;(2) &minus; p| &gt; 2^(&minus;2^199) q^(&minus;3.589896838948116) and |q&zeta;(3) &minus; p| &gt; 2^(&minus;2^200) q^(&minus;4.303681512391999); hence &mu;(&zeta;(2)) = &mu;(&pi;<sup>2</sup>) &le; 4.589896838948116, &mu;(&zeta;(3)) &le; 5.303681512391999 and &mu;(&pi;&radic;d) &le; 9.179793677896232 for every positive rational d. With best-possible prefactors: |q&zeta;(2) &minus; p| &ge; (2 &minus; &zeta;(2)) q^(&minus;3.598933190332), |q&pi;<sup>2</sup> &minus; p| &ge; (10 &minus; &pi;<sup>2</sup>) q^(&minus;3.5989337), |q&zeta;(3) &minus; p| &ge; (&zeta;(3) &minus; 1) q^(&minus;4.314314718127).</p><p><strong>Method.</strong> Two Barnes-type integrals give the linear forms: the four-block &zeta;(2) row of Leibtag et al. (arXiv:2610.27799) and a new asymmetric double-pole kernel for &zeta;(3). The new input is arithmetic: six prime savings for &zeta;(2) are shown to hold in every period of n/p, and for &zeta;(3) a table of prime powers on 490 cells of n/p mod 1 is proved and shown to be attained on every cell. The proofs are self-contained up to published explicit bounds for the Chebyshev functions (Broadbent, Kadiri, Lumley, Ng and Wilk 2021; Rosser and Schoenfeld 1962) and, for the optimal prefactors, the Amdeberhan-Zeilberger series for &zeta;(3).</p><p><strong>Verification.</strong> <code>python3 verify.py</code> runs 22 certificate checks in about a minute; <code>python3 verify.py --full</code> runs all 36 in about 20 minutes. All certificate arithmetic is exact or uses directed rounding. AUDIT.md records the independent audit, its flags and its limits; SHA256SUMS fixes every file.</p><p><strong>AI disclosure.</strong> GPT-6.2 Astra (OpenAI): primary theorem discovery, analytic proof construction, parameter searches and verification-archive generation. Gemini 4 Neon (Google): research strategy, synthesis, literature cross-checks and prompt orchestration. Claude Fable 5.2 (Anthropic; sessions configured as claude-fable-5-2): independent adversarial auditing, independent recomputation, identification of empirical leads, and consolidation of the manuscript. The project was directed by the project leader listed as contributor. According to the project director, the entire 18-round relay was conducted within standard consumer subscription plans on all three model platforms, with no separate API token spend. No human mathematician has checked the proofs. The work has not been peer reviewed.</p><p><strong>Licence.</strong> CC BY 4.0 for the paper, appendix and documentation; MIT for the software, certificates and audit scripts.</p>",
+  "creators": [
+    {
+      "name": "GPT-6.2 Astra (OpenAI)"
+    },
+    {
+      "name": "Gemini 4 Neon (Google)"
+    },
+    {
+      "name": "Claude Fable 5.2 (Anthropic)"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Woods, Jim",
+      "type": "ProjectLeader"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "irrationality measure",
+    "irrationality exponent",
+    "zeta(2)",
+    "zeta(3)",
+    "pi squared",
+    "Barnes integral",
+    "hypergeometric series",
+    "explicit Diophantine approximation",
+    "computer-assisted proof",
+    "AI-generated mathematics"
+  ],
+  "notes": "Dual licence: CC BY 4.0 for text, manuscripts and documentation; MIT for software, certificates and audit scripts. MSC 2020: 11J82 (primary); 11J72, 11M06, 33C20.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jamescwoods/effective-zeta2-zeta3",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2610.27799",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2002.11068",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:2610.02912",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2609.26980",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

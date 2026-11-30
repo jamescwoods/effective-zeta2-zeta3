@@ -1,0 +1,6 @@
+n =   1: log|A_n|/n = 33.0597147931 (bound 38.16873290960620); log|A_n zeta(2) - B_n|/n = -28.308317753 (bound for n >= 1000: -24.46784213193003); A_n integer: True  [0 s]
+n =   2: log|A_n|/n = 35.1044821057 (bound 38.16873290960620); log|A_n zeta(2) - B_n|/n = -27.238057664 (bound for n >= 1000: -24.46784213193003); A_n integer: True  [0 s]
+n =   5: log|A_n|/n = 36.6705746953 (bound 38.16873290960620); log|A_n zeta(2) - B_n|/n = -25.8515297326 (bound for n >= 1000: -24.46784213193003); A_n integer: True  [0 s]
+n =  20: log|A_n|/n = 37.6905249432 (bound 38.16873290960620); log|A_n zeta(2) - B_n|/n = -24.927823542 (bound for n >= 1000: -24.46784213193003); A_n integer: True  [0 s]
+n =  60: log|A_n|/n = 37.9818874396 (bound 38.16873290960620); log|A_n zeta(2) - B_n|/n = -24.6272512349 (bound for n >= 1000: -24.46784213193003); A_n integer: True  [1 s]
+n = 120: log|A_n|/n = 38.0666486464 (bound 38.16873290960620); log|A_n zeta(2) - B_n|/n = -24.5575874201 (bound for n >= 1000: -24.46784213193003); A_n integer: True  [5 s]

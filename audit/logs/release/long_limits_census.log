@@ -1,0 +1,16 @@
+pairs: 10877 (claimed 10,877)
+pairs with p <= 1300 (mod p^6): 6344; p > 1300 (mod p^5): 4533; results at the precision cap: 0
+histogram of (actual minimum valuation) - (Round 17 guarantee): [(0, 10855), (1, 22)] (claimed {0: 10855, 1: 22}); forbidden fractions per shell: [8147, 974, 502, 417, 534, 281] (claimed [8147, 974, 502, 417, 534, 281])  [481 s]
+surplus cases (n, p, guarantee, v(A), v(B)): [(28, 61, 3, 5, 4), (47, 317, 1, 3, 2), (60, 199, 2, 4, 3), (61, 67, 2, 4, 3), (62, 163, 1, 3, 2), (62, 419, 1, 3, 2), (89, 389, 3, 5, 4), (95, 701, 1, 3, 2), (99, 109, 1, 4, 2), (119, 131, 1, 4, 2), (126, 887, 1, 3, 2), (130, 283, 3, 5, 4), (141, 311, 2, 4, 3), (170, 563, 2, 4, 3), (179, 197, 1, 4, 2), (205, 541, 1, 3, 2), (206, 457, 2, 4, 3), (208, 1601, 1, 3, 2), (219, 241, 1, 4, 2), (239, 263, 1, 4, 2), (252, 1801, 1, 3, 2), (279, 307, 1, 4, 2)]
+exact old ideal cost 10.82122277312922 (their enclosure [10.82122264951689, 10.82122289665637]); savings needed: 4.55 -> 0.119660870108 (their lower bound 0.119660746), 4.50 -> 0.272619539318 (0.272619415)
+gaps: 10861; largest gap 0.00744712684706 = (276/1933, 276/1931)
+   exact mass of the 1 largest gaps: 0.00744712684706
+   exact mass of the 10 largest gaps: 0.0299031321450
+   exact mass of the 50 largest gaps: 0.0777871714577
+   exact mass of the 90 largest gaps: 0.112441976910
+   exact mass of the 99 largest gaps: 0.119414881850
+   exact mass of the 100 largest gaps: 0.120178575730
+   exact mass of the 336 largest gaps: 0.272310582499
+   exact mass of the 337 largest gaps: 0.272881077042
+   99 gaps: 0.119414881850 < 0.119430671 (claimed bound): True, and < needed 0.1196608701: True; 100 gaps below needed: False
+   336 gaps: 0.272310582499 < 0.272341625: True, and < needed 0.2726195393: True; 337 gaps below needed: False  [482 s]

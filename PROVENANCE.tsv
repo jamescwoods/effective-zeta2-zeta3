@@ -1,0 +1,254 @@
+# path	status	sha256	sha256 of the audited file (if different)
+certificates/round17/r16/arch/proof.md	identical	b4441fa72c0c5c15a45689eabad2ac7b31f412eb6c58c01fc4d9ddef1d26bf57	
+certificates/round17/r16/arch/verify_arch.py	identical	7c916040d0f74d18aaa850daa18d66a7f62cd48ff638a2dc2d33c2bde396f086	
+certificates/round17/r16/cmf/coefficient.py	identical	cf0a98e00c739af86e0dcd0cf2e33f35ca341ec31df3129eb320f50ad75d11fa	
+certificates/round17/r16/cmf2/arch/check_cmf2_integrals.py	identical	1ab967e39d6a995b8caf01474aded828860bf990e491ec8d9e51c24cae10ab0b	
+certificates/round17/r16/cmf2/arch/checks.txt	identical	b5293b064127e8710b03a1b74cae5dd714b2cdf25dd66a7d0ecdb0504129c761	
+certificates/round17/r16/cmf2/arch/proof.md	edited	ce65222eba04bf3eee8d942893fb0f191e92aaced7f80a49efd3ef40d47c2667	b2d2f8dd4e8291c8abfade932f094da2658692ef9b2516064235d4e7e1ce5a67
+certificates/round17/r16/cmf2/arch/quadrature.txt	identical	626e43e01f178edfa880ec30786ec60120fb7d5a839d1a18d91feeae6830182c	
+certificates/round17/r16/cmf2/arch/verify_cmf2_arch.py	identical	fb337b9310a73ad42e647593d0eee8091fa128afe3e634e4180400ceed7cc6c9	
+certificates/round17/r16/cmf2prime/joint.py	identical	a63beced645344cfdd3c4a4dc695e91fb555cce2cdfe1d1fba061707e752ca0e	
+certificates/round17/r16/cmf2prime/practical.py	identical	afd8b9ecee331a95649078503686dee9b72b8e7da71ed746cd38d195ac158515	
+certificates/round17/r16/cmf2prime/prime.py	identical	fcb4f973801ac2bb6e2c7237cbb44d3a8e1b0cd2cb160dde881d9d8a88a79557	
+certificates/round17/r16/legacy/bridges/bridge2_long.out	identical	419562beb3ea5e741dbaafb2ce2c9771056c0bf32c017e19b158766b8f0e9e8b	
+certificates/round17/r16/legacy/bridges/bridge3_long.out	identical	b827a6acec13e7ec0a30f7ededc0a233440f22707b5b266362a6c64c6ae930ba	
+certificates/round17/r16/legacy/bridges/proof.md	identical	ea9b10f089180a2060e5b47978ceca83ff50511fba191cf1a685f96eabbb9c89	
+certificates/round17/r16/legacy/bridges/zeta_cf.cpp	identical	ae8b496ab88943200e88c0e255e245a24bf690cc4f894aa674fa08b4736bffcd	
+certificates/round17/r16/legacy/prime/prime_join.md	identical	2928842775d7dd6dff22d1c02818e952d3bf316fede36d1ccecadcba56ceeb4f	
+certificates/round17/r16/legacy/prime/prime_join.py	identical	7ab01e2c8b882b851d5808696a91be27aafd0afbdd73e35feb34da6f8a90ac8b	
+certificates/round17/r16/legacy/prime/table8.txt	identical	26acfb91c3970d708019c9dd5a5bc15aeda185fe46df43061b4bdcf7ce73b495	
+certificates/round17/r17/audit/bridge2.log	identical	419562beb3ea5e741dbaafb2ce2c9771056c0bf32c017e19b158766b8f0e9e8b	
+certificates/round17/r17/audit/bridge3.log	identical	b827a6acec13e7ec0a30f7ededc0a233440f22707b5b266362a6c64c6ae930ba	
+certificates/round17/r17/audit/check_anchors.py	identical	0974c45d498f518cbee7b36a2106536205e1365a34e6974dd911d5f5e0a475d9	
+certificates/round17/r17/audit/deep_periods.py	identical	088de1ccd20ae4cabadd0e7e80ed06e12d272c2c7890da89f2fd04c770246a51	
+certificates/round17/r17/audit/run_bridge.py	identical	372cd842a5f10f2cb9c6ca30eae2e848e7bcbc20e49483f21d67ac784ee31fd8	
+certificates/round17/r17/audit/z2_digits.py	identical	5d5cf4e26429f72724fe7faf229fd193ad1d8355893566935b410e6b05facc26	
+certificates/round17/r17/audit/z2_quadrature.log	identical	626e43e01f178edfa880ec30786ec60120fb7d5a839d1a18d91feeae6830182c	
+certificates/round17/r17/audit/z2_small_divisor.py	identical	375c285210da9f84442f69779b6ce40b6a8883ead9fc24f21fa4195ac8026680	
+certificates/round17/r17/audit/z3_cells_independent.py	identical	9c448fe7c02dc812024126c37d14b44631759bebb79753d9eda3abdee3c33ac8	
+certificates/round17/r17/join/mesh.log	identical	df3329a5f05e798eda277c5ff930bac2d2efc843e43637c519328bd478846f83	
+certificates/round17/r17/join/prime_mesh.cpp	edited	dcef9e5bd7564661f6ff428f681ff25b2689cc561a8d73ae2119afd451feeab2	c31208f165bd8683a19e64382bb3427bd6d6252170c9b45a4dc375dff5dbafaa
+certificates/round17/r17/join/run_mesh.py	identical	75e748581a2bdbdf23a7b84a8eccddc36858f684c273bb1dada11c3e1993668b	
+certificates/round17/r17/join/two.py	identical	26c431254f5b7f3a4c6d690a02054ca4aa67d24fb6d2f533928023881fc04bca	
+certificates/round17/r17/join/win.py	identical	eed7a7a568a2ecf14fc24783bcd59c08e247ddec1a796eda50d7d036b4a3e95e	
+certificates/round17/r17/join/winmesh.log	identical	23f1552a8198add24d9518d9401ffb45e66988c1c3cc1a2f1c86765b265e8e1d	
+certificates/round17/r17/join/winning_mesh.cpp	edited	8e32536e6e7868af7dec04d1b3357705cc16e70fc3587f3904a2e3b8599d2559	6a93e490942fd71ac262c0dd97e0b495ab82b046972132ae8704e638c43db3cb
+certificates/round17/r17/z2base/cell_sharpness.py	identical	38658a5fb47b5e6902d2d6357c83e9d7efbb009f39f9404a62d9bdd0a0106979	
+certificates/round17/r17/z2base/cell_witness.cpp	identical	2a1a1d24760f4495e9d3bb8d64f5a5e367e8a5eca670fe1b88fe535483976042	
+certificates/round17/r17/z2base/local_sharpness.tsv	identical	29ce8b43e7c4778a03e3713dc5844ae6cc715bbe8823a0788a0246a070d3868d	
+certificates/round17/r17/z2base/periodic.py	identical	59442aed92c758bcd579fa402d357811db1145c13d58239f9f06582059a143cd	
+certificates/round17/r17/z2base/proof.md	identical	32320bfc535b5e81a80a4f5df17ad34420128e9209e819de24d4bd07c1d1777a	
+certificates/round17/r17/z2base/row_witness.py	identical	5bbf18373b071c7a719cda33ae9de18465fc1fea180529d73813692c5329dc52	
+certificates/round17/r17/z3search/candidate_arch.md	identical	24c1302617b575d3b1c6e10531b1d96a43ea370ef4fecb9d9842caa44ba0d409	
+certificates/round17/r17/z3search/candidate_arch.out	identical	5af0700e4cbae692ff06c640744ebc1dd0d82e48869fdd08d40f975c19ff8c66	
+certificates/round17/r17/z3search/candidate_arch.py	identical	7055f68c170d401e578a2cb700354d67f2c0d54a950b509ff137dcb9d7824412	
+certificates/round17/r17/z3search/intervals.py	identical	dc0619e198686336ee92f8923cef155ff26e9400a224e21bfb6c0333244c411f	
+certificates/round17/r17/z3winner/directed_series.py	identical	3a69af994c7d39aa0ef8d4031fac1948d17b6a5c77bfcb749a1e8a3f7e841fa8	
+certificates/round17/r17/z3winner/native/cells.tsv	identical	cbaa2299ef297c05f5a4f92bfa4872979f25ccefc1f0adbae212e3e075d1b0eb	
+certificates/round17/r17/z3winner/native/check.py	identical	7e509d9d67adcc01c22f3e7b03440b4b4b3947e111a9570c71e77168fa9f0f24	
+certificates/round17/r17/z3winner/native/proof.md	identical	55b49b1d22031bcd0319ddfa3019b60fc92ed2dd223440ebf8f9a4c6d8bce660	
+certificates/round17/r17/z3winner/native/trace.py	identical	bc3b2c898a3514579aa18cde68ff5dec35c24f3eb823f289ee5def1f4659ad84	
+certificates/round17/r17/z3winner/rows.py	identical	1e7f46238cc04ab1863eb3d8abdcfbb268fc7821b0f7bf34cc4113493daf64a5	
+certificates/round17/r17/z3winner/rows_output.txt	identical	100613ade7511647245d6a901efa5ceaa4236094d7d40c8b591789a60a7fbbed	
+certificates/round17/r17/z3winner/sharp_trace.py	identical	7572a4d91d88a1e4a0e14f612d43001a61089a7dd9fde66b80da7219d0a6bf1e	
+certificates/round17/r17/z3winner/trace_wall.md	identical	623d29868b4f04957f85cfc5ffa7965ecd40ed3fbe29671d752ec7fe7c80772f	
+certificates/round17/r17/z3winner/witness/README.md	identical	161de5a1e4169c51ea19777ddd618c3af5c883b9af4f76f27f057a76aa66fd6f	
+certificates/round17/r17/z3winner/witness/exact_rows.cpp	identical	f64e596f45fe1443353bc6334626113ab399e7888b103690691b547935f8579d	
+certificates/round17/r17/z3winner/witness/exterior.tsv	identical	fb0e3e034de4ade02d7ce5ad9dff5b877df74747f8c2e1b3a8fe290395cf72d2	
+certificates/round17/r17/z3winner/witness/witness.py	identical	56b93498a5c37029b18f0be70da270ff521f606d888fa298c0cd678bf2501458	
+certificates/round17/r17/z3winner/witness/witnesses.tsv	identical	039c1ad23badac723166be7e483c4cc1d3f197d40858976ece1ed94c6e09e9c1	
+certificates/round18/core/bridge2_small.hex	identical	3c2015cab1e5659c670112cd2584762c6d48df8aa3fe41c23aac4a439fde0c76	
+certificates/round18/core/bridge3_small.hex	identical	fa004c8145d80e5b6af058252e6193690f3750ef20d93b6bce8aeb265871273e	
+certificates/round18/core/bridge_witness.md	identical	61d0f415bcb5c8adac57e2e918d340925d90bedbde6dc9267d79399acba04c02	
+certificates/round18/core/bridge_witness.py	identical	f875fe273130086761159f514c4d613d084a65f0b3af520a251a03792d9741bc	
+certificates/round18/core/check.py	identical	f33e02979140a7e52b88e0ec4789b66d07a0ea1484dc8b120b59a22d1a4e5f58	
+certificates/round18/core/joins3.md	identical	3fe9b866863b4cc81b14edb711357a3a19d6fdd6b0b427b4f57d6b6b9bd600f6	
+certificates/round18/core/joins3.py	identical	ff61de540b3c6115e292dec25ec064183391d18e635f293e1490236ef81f5611	
+certificates/round18/core/prime_sources.md	identical	a88206b7cdf4389c23c39bcb87e0d45cadd0729baf4e3d9b28467a6ad4f9a7c5	
+certificates/round18/core/r17_z2_carry.tsv	identical	a41b84828d6e302280b51dfd3195d1ceb9f2b9d60679224e4d81b691a904694b	
+certificates/round18/core/r17_z2_shells.tsv	identical	dbdfd66e3bbf29bfccd221261f314c8f77f8dc2e3b82eca801ed7318b98eebf1	
+certificates/round18/core/r17_z3_cells.tsv	identical	cbaa2299ef297c05f5a4f92bfa4872979f25ccefc1f0adbae212e3e075d1b0eb	
+certificates/round18/core/refine.py	identical	e772b68b4a8dd50069dc835fc16af0fa937d3b405e169b64e90054483ce15717	
+certificates/round18/core/refined_join.md	identical	fa95a5bfa348f8b71b2dd6990269e1d2edad895fa267973da96647a03b628f15	
+certificates/round18/core/refined_join.txt	identical	a9656d23aaf073da3a1dbeb16aa537af396f31e18d7b164167a340b5c5c0cb47	
+certificates/round18/core/sharp2.log	identical	1c059f99cf36849607d6508b6d1f6ac28cc6d45429dc57147f50a0f11631ea1b	
+certificates/round18/core/sharp2.md	identical	a2068215da5cdb1c2892d5ca03487f3f2f854e540029fa252186feebcbb78eee	
+certificates/round18/core/sharp2.py	identical	886bcd47253ce654f9d3679105327c4af37e5a6c5d0cab87aa7ff8542d447a0d	
+certificates/round18/core/theory.md	identical	1d4461c9e0e5b2917bf8f4509d3adf5ed7029fe45bb4b1352ab94801d84bcbb9	
+certificates/round18/disjoint/audit.txt	identical	2a5a33f04120ca7a47c59895b6b861ec261fa6e16a5e802666fbb5f7587a9193	
+certificates/round18/disjoint/check_split.py	identical	4f123b515b4af86e4db95bab315f410d532eb5f9800608e7825d69e385ecbc6a	
+certificates/round18/disjoint/split_proof.md	identical	c91ef28c0d5ff164c338ad0a6026108826688b443e3e81701c7dd0a350371396	
+certificates/round18/padic/coefficient_bound.py	identical	d5303ec3b6ebd494519d30d475ce26d2d4765d052cc24339fa76e89364de5c87	
+certificates/round18/padic/coefficient_proof.md	identical	a421180e3add109896055623c8403a873ab7eaff7a28ef1b0f962f77e831ca5c	
+certificates/round18/padic/crosscheck_refined.py	identical	5f9bc1ceed1c8e6c82eecada38f189a41d354fb8f0ae3d0f69665ad51050f8ed	
+certificates/round18/padic/mass_floor.py	identical	693142d908bfa17ca563658852b945f60e91c8439161c756d8227d88d94ea4da	
+certificates/round18/padic/mesh_certificate.py	identical	023b67373d374d452940d989754cfb595252865f338d46c1bbfe4fdd16391ee1	
+certificates/round18/padic/mesh_run.txt	identical	6c026a3275b2d8a822ac4a652b09bd5e5f65c62b9aa233b47a6321ed876d3163	
+certificates/round18/padic/practical_join.md	identical	3d993c43ac343dff14e424e0c4b13f1ed773a4fc84fc189afa51211f060f8263	
+certificates/round18/padic/practical_join.py	identical	328888a53dd616916b4a260439b4a7829234b96b0aff25cc7631792600133b27	
+certificates/round18/padic/proof.md	identical	703fd6c87645f0a02127dd354d39a6dfa64c5ee3d06bc63492e5df10d043acbb	
+certificates/round18/padic/shell_mesh.py	identical	bc2af792716b88706f957272ba7d83ca026a3deda97727e8ecbcb382ecb97fc3	
+certificates/round18/padic/whole_rows.cpp	identical	407f26e28d0f89693feaeb3df2b372eb01146bed48fc31de13305072851dc06c	
+certificates/round18/padic/whole_rows.py	identical	3083992cfee5eff995dbc6243775df887c9db4063c499d26008ee4a8a66d8559	
+certificates/round18/rows/PROOF.md	identical	c04d8a599e1e5f8d90d032816ffa704458d5c8e4a914e8ded71cbcb7e353b564	
+certificates/round18/rows/barnes_rows.py	identical	da39c6ccb365111ec5ed7abae569333baec03a27bdef424e615f412a0584ccbe	
+certificates/round18/rows/rows.log	identical	8137565aaf4f0f1d96fa2369264b8e1fc685f972eef1fab0a52b98f8500b3556	
+certificates/round18/symmetry/derivative.log	identical	9d9d0f3a8409a4e56278c3975000b28c8f4b15e80d93c3a3a3f468edf0d10922	
+certificates/round18/symmetry/even.log	identical	42e0ecfe26e3fd8d80b8d1aa025e4de02fc49974e45cf60f4e77197413cc439f	
+certificates/round18/symmetry/even_control.py	identical	ca77362ea050fb44035f7d40d6dbe34c9a8bc0a6c5592fb848350a30328685c7	
+certificates/round18/symmetry/results.md	identical	66f20f7cccee1dee4043889684432d03154f5891f8d6c5bbb1560e7d6909bd7c	
+certificates/round18/symmetry/symmetry_derivative.py	identical	b202c396e4936bf2a6c44f53e1c66697d98940b381c0ee9022512a8a57fd2403	
+certificates/round18/z2search/refined.tsv	identical	27b1f5c4c684ecc375fa31e60112d89e32af377a96020de43b9278e291488f3a	
+certificates/round18/z3search/cost.cpp	identical	ccc2082162009d3dc471e4866305b2bd7c04e29b386b435230a99e86259aaa76	
+certificates/round18/z3search/periods.out	identical	d0d92dfecb7b72f5b58585c6f29c178ad0debbfef38ea1afb7ecdd7d97d4edfc	
+certificates/round18/z3search/periods.py	identical	38d3ddd4ea6da331bdf2eeb46ce4371d34fd0c1f947c21deeaf3c218c52766de	
+# archive files not carried over
+# round17/README.md
+# round17/SHA256SUMS
+# round17/manuscript/round17.tex
+# round17/r16/cmf/arch/check_cmf_integrals.py
+# round17/r16/cmf/arch/checks.txt
+# round17/r16/cmf/arch/proof.md
+# round17/r16/cmf/arch/quadrature.txt
+# round17/r16/cmf/arch/verify_cmf_arch.py
+# round17/r16/cmf2/arch/bonus_chambers.py
+# round17/r16/cmf2/arch/bonus_finite.out
+# round17/r16/cmf2/arch/bonus_finite.py
+# round17/r16/cmf2/arch/bonus_mate.py
+# round17/r16/cmf2/arch/bonus_mates.md
+# round17/r16/cmf2/arch/mate1_cost.txt
+# round17/r16/cmf2/arch/mate2_cost.txt
+# round17/r16/cmf2prime/coincide.py
+# round17/r16/cmf2prime/mates.py
+# round17/r16/cmf2prime/proof.md
+# round17/r16/cmf2prime/shell_extra.py
+# round17/r16/cmf2prime/shellcheck.py
+# round17/r16/cmf2prime/theorem.py
+# round17/r16/cmf2rows/audit_windows.out
+# round17/r16/cmf2rows/audit_windows.py
+# round17/r16/cmf2rows/check.out
+# round17/r16/cmf2rows/check.py
+# round17/r16/cmf2rows/extra_witnesses.out
+# round17/r16/cmf2rows/extra_witnesses.py
+# round17/r16/cmf2rows/mate_coincidence.out
+# round17/r16/cmf2rows/mate_coincidence.py
+# round17/r16/cmf2rows/mates.out
+# round17/r16/cmf2rows/mates.py
+# round17/r16/cmf2rows/proof.md
+# round17/r16/legacy/bridges/zeta_python.py
+# round17/r16/legacy/signed/bridge_python.py
+# round17/r16/rows/coincidence.out
+# round17/r16/rows/coincidence.py
+# round17/r16/rows/proof.md
+# round17/r16/rows/quadrature.out
+# round17/r16/rows/quadrature.py
+# round17/r16/rows/rows.out
+# round17/r16/rows/rows.py
+# round17/r16/zprime/chambers.py
+# round17/r17/audit/mates.log
+# round17/r17/audit/z3_old_quadrature.log
+# round17/r17/join/sharp2.log
+# round17/r17/join/sharp3.log
+# round17/r17/join/winmesh_tighter.log
+# round17/r17/native/analyze.py
+# round17/r17/native/rows.cpp
+# round17/r17/z2base/mesh.out
+# round17/r17/z2base/range_periodic.cpp
+# round17/r17/z2orbit/README.md
+# round17/r17/z2orbit/hat_cancel.py
+# round17/r17/z2orbit/macro.py
+# round17/r17/z2orbit/orbit.out
+# round17/r17/z2orbit/orbit.py
+# round17/r17/z2orbit/probe.py
+# round17/r17/z2search/README.md
+# round17/r17/z2search/direct_orbit.cpp
+# round17/r17/z2search/extra.cpp
+# round17/r17/z2search/extra.py
+# round17/r17/z2search/free.cpp
+# round17/r17/z2search/free_rows.py
+# round17/r17/z2search/joint_search.py
+# round17/r17/z2search/perturb.py
+# round17/r17/z2search/replay_search.py
+# round17/r17/z2search/score_bounds.py
+# round17/r17/z2search/search.py
+# round17/r17/z2search/whipple.cpp
+# round17/r17/z2search/whipple_search.py
+# round17/r17/z3base/anchor_probe.py
+# round17/r17/z3base/cells.tsv
+# round17/r17/z3base/check.py
+# round17/r17/z3base/proof.md
+# round17/r17/z3base/trace.py
+# round17/r17/z3mates/PROOF.md
+# round17/r17/z3mates/sharpness.tsv
+# round17/r17/z3mates/verify.py
+# round17/r17/z3search/discover.py
+# round17/r17/z3search/free.log
+# round17/r17/z3search/free.py
+# round17/r17/z3search/perturb.log
+# round17/r17/z3search/perturb.py
+# round17/r17/z3search/search.cpp
+# round17/r17/z3search/search.md
+# round17/r17/z3search/symmetric.log
+# round17/r17/z3search/symmetric.py
+# round17/r17/z3search/win_perturb.log
+# round17/r17/z3search/win_perturb.py
+# round17/r17/z3winner/native/anchor_search.py
+# round17/r17/z3winner/pressure.md
+# round17/r17/z3winner/pressure.py
+# round17/verify_r17.py
+# round18/README.md
+# round18/SHA256SUMS
+# round18/core/bridge.py
+# round18/core/bridge2.log
+# round18/core/bridge3.log
+# round18/core/report.tex
+# round18/core/zeta_cf.cpp
+# round18/disjoint/inner_results.txt
+# round18/disjoint/inner_scan.py
+# round18/inputs/arch/verify_arch.py
+# round18/inputs/z2/arch/proof.md
+# round18/inputs/z2/arch/verify_cmf2_arch.py
+# round18/inputs/z2/periodic_divisor.md
+# round18/inputs/z3/candidate_arch.md
+# round18/inputs/z3/candidate_arch.py
+# round18/inputs/z3/intervals.py
+# round18/inputs/z3/periodic_divisor.md
+# round18/perturb3/README.md
+# round18/perturb3/rational.log
+# round18/perturb3/rational.py
+# round18/perturb3/refine.log
+# round18/perturb3/refine.py
+# round18/perturb3/score_refined.py
+# round18/perturb3/scores.log
+# round18/verify_r18.py
+# round18/z2search/README.md
+# round18/z2search/exact_example.py
+# round18/z2search/example.log
+# round18/z2search/kernel_cost.cpp
+# round18/z2search/linear_wp.py
+# round18/z2search/local_row.cpp
+# round18/z2search/refine_shells.py
+# round18/z2search/scores.json
+# round18/z2search/search.py
+# round18/z2search/wp.log
+# round18/z3search/README.md
+# round18/z3search/all_distinct.out
+# round18/z3search/all_distinct.py
+# round18/z3search/cubic_trace.md
+# round18/z3search/outward.py
+# round18/z3search/quadrature.out
+# round18/z3search/quadrature.py
+# round18/z3search/rates.out
+# round18/z3search/rates.py
+# round18/z3search/row_checks.out
+# round18/z3search/row_checks.py
+# round18/z3search/screen.out
+# round18/z3search/screen.py
+# round18/z3search/stationary.out
+# round18/z3search/stationary.py
+# round18/z3search/third_order.out
+# round18/z3search/third_order.py
+# round18/z3search/third_order_seed.out
+# round18/z3search/third_order_seed.py
+# round18/z3search/third_order_seed_witnesses.txt
+# round18/z3search/trace_score.cpp
